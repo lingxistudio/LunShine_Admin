@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>节点配置 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page">
+
+<div class="ls-page">
+  <div class="ls-page-head">
+    <div>
+      <h3 class="ls-page-title">节点配置</h3>
+      <p class="ls-page-desc">修改后立即下发到全部边缘节点，约 30 秒生效。</p>
+    </div>
+  </div>
+
+  <div class="ls-card ls-card-pad" style="margin-bottom:12px">
+    <ol class="ls-steps">
+      <li class="ls-step done"><span class="ls-step-num">1</span><span class="ls-step-text">基本信息</span></li>
+      <li class="ls-step done"><span class="ls-step-num">2</span><span class="ls-step-text">选择镜像</span></li>
+      <li class="ls-step active"><span class="ls-step-num">3</span><span class="ls-step-text">网络与安全组</span></li>
+      <li class="ls-step"><span class="ls-step-num">4</span><span class="ls-step-text">确认创建</span></li>
+    </ol>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 lg:col-7">
+      <div class="ls-card">
+        <div class="ls-card-head"><h4 class="ls-card-title">基础参数</h4></div>
+        <div class="ls-card-body">
+          <div class="ls-form-section">
+            <label for="n-host">主机名 <span class="ls-required">*</span></label>
+            <input id="n-host" class="form-control" value="hk-node-01" aria-describedby="n-host-hint">
+            <p class="ls-form-hint" id="n-host-hint">只能包含小写字母、数字与连字符，长度 3～32。</p>
+
+            <label for="n-region" style="margin-top:12px">区域</label>
+            <select id="n-region" class="form-control">
+              <option>华东-1（上海）</option>
+              <option>新加坡-2</option>
+              <option>东京-3</option>
+            </select>
+
+            <label for="n-spec" style="margin-top:12px">规格</label>
+            <select id="n-spec" class="form-control">
+              <option>2 核 4G / 100G SSD</option>
+              <option selected>4 核 8G / 200G SSD</option>
+              <option>8 核 16G / 500G SSD</option>
+            </select>
+
+            <label style="margin-top:14px">副本数</label>
+            <div class="ls-row-gap">
+              <input type="range" class="ls-range" min="1" max="10" value="4" data-ls-range aria-label="副本数" style="flex:1; max-width:320px">
+              <strong class="ls-num" data-ls-range-value>4</strong>
+              <span class="ls-dim">个</span>
+            </div>
+
+            <label for="n-area" style="margin-top:14px">备注</label>
+            <textarea id="n-area" class="form-control" rows="3" placeholder="选填，用于标注用途"></textarea>
+          </div>
+
+          <div class="ls-row-gap" style="margin-top:16px">
+            <button type="button" class="btn-outline theme-secondary btn-sm">取消</button>
+            <button type="button" class="btn-solid theme-primary btn-sm" data-ls-loading-demo="[data-form-host]" data-ls-loading-ms="1600" data-ls-loading-text="提交中">提交配置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 lg:col-5">
+      <div class="ls-card">
+        <div class="ls-card-head"><h4 class="ls-card-title">安全组</h4></div>
+        <div class="ls-card-body">
+          <label class="ls-check"><input class="check" type="checkbox" checked> 放行 80 / 443（HTTP / HTTPS）</label>
+          <label class="ls-check"><input class="check" type="checkbox" checked> 放行 22（仅跳板机）</label>
+          <label class="ls-check"><input class="check" type="checkbox"> 放行 3306（MySQL）</label>
+          <label class="ls-check"><input class="check" type="checkbox" disabled> 放行全部端口（需审批）</label>
+        </div>
+      </div>
+
+      <div class="ls-card" style="margin-top:12px">
+        <div class="ls-card-head"><h4 class="ls-card-title">预览</h4></div>
+        <div class="ls-card-body" data-form-host>
+          <dl class="ls-desc">
+            <div class="ls-desc-row"><dt>主机名</dt><dd class="ls-mono">hk-node-01</dd></div>
+            <div class="ls-desc-row"><dt>区域</dt><dd>华东-1（上海）</dd></div>
+            <div class="ls-desc-row"><dt>规格</dt><dd>4 核 8G / 200G SSD</dd></div>
+            <div class="ls-desc-row"><dt>副本数</dt><dd class="ls-num">4</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

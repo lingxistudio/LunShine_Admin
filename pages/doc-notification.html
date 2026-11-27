@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>通知提醒 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="notification">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-notification">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">通知提醒</h2>
+        <p class="ls-doc-desc">带标题与正文的通知用 LS.notifyCard()，右上角堆叠，可手动关闭或到时自动消失。</p>
+      </div>
+      <span class="ls-doc-tag">LS.notifyCard</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">触发</span>
+        <button type="button" class="btn-solid theme-primary" data-ls-notify data-title="部署完成" data-text="华东-生产集群已更新到 v1.0.0，耗时 46 秒。">部署完成通知</button>
+        <button type="button" class="btn-outline theme-secondary" data-ls-notify data-title="配额告警" data-text="本月带宽已用 92%，剩余 18 Mbps。">配额告警通知</button>
+      </div>
+      <p class="ls-text-dim" style="margin:10px 0 0">轻提示（toast）只报一句话，通知提醒带标题与正文，适合需要回看的消息。</p>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>LS.notifyCard({ title, text, type, duration })</code> 创建通知卡</li>
+      <li><code>type</code>：<code>success</code> / <code>warning</code> / <code>danger</code> / <code>info</code></li>
+      <li><code>duration</code> 自动关闭毫秒数，默认 5000</li>
+      <li>返回 DOM 节点，可自行绑定事件</li>
+      <li><code>.ls-notify-host</code> 右上角堆叠容器</li>
+    </ul>
+    <pre class="ls-doc-code">LS.notifyCard({
+  title: '部署完成',
+  text: '华东-生产集群已更新到 v1.0.0，耗时 46 秒。',
+  type: 'success',
+  duration: 5000
+});</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>通知提醒是异步结果回执：用户发起动作后离开了那个页面，仍然需要知道结果。它比轻提示重，比对话框轻。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用通知：后台任务完成、告警、审批结果。</li>
+        <li>用轻提示：当前页面内的即时反馈（保存成功）。</li>
+        <li>用对话框：必须立刻处理、不处理就不能继续。</li>
+        <li>不用：通知里放必须阅读的长文档，用户会直接关掉。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>title</code></td><td>标题</td><td>通知提醒</td><td>否</td><td>一句话说明发生了什么</td></tr>
+            <tr><td><code>text</code></td><td>正文</td><td>空</td><td>否</td><td>补充细节，控制在两行内</td></tr>
+            <tr><td><code>type</code></td><td>类型</td><td>info</td><td>否</td><td>决定图标</td></tr>
+            <tr><td><code>duration</code></td><td>自动关闭</td><td>5000</td><td>否</td><td>传 0 表示不自动关闭</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>容器宽度 <code>min(330px, 100vw - 28px)</code>，窄屏自动收窄。</li>
+        <li><code>&lt;576px</code> 改为左右各留 14px 的通栏，不再靠右。</li>
+        <li>堆叠数量建议不超过 3 条，多了要合并成「+N 条通知」。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>容器加 <code>aria-live="polite"</code>，新通知可被播报。</li>
+        <li>关闭按钮必须有 <code>aria-label</code>。</li>
+        <li>不要用自动关闭承载必须处理的信息，用户可能错过。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>和轻提示什么区别？</summary>
+        <div class="ls-collapse-body">轻提示只报一句话、居中上方、2.6 秒消失；通知提醒带标题正文、右上角堆叠、可手动关。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>比例 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="ratio">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-ratio">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">比例</h2>
+        <p class="ls-doc-desc">比例容器按固定宽高比留出空间，内容填满盒子，适合图片、视频与 iframe，能避免加载时的布局跳动。</p>
+      </div>
+      <span class="ls-doc-tag">.ratio / .ratio-16x9</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ratio ratio-16x9 ls-util-box plain" style="border-radius:8px">
+        <div class="d-flex align-items-center justify-content-center">16 / 9</div>
+      </div>
+      <div class="d-flex gap-3 mt-3">
+        <div class="ratio ratio-1x1 ls-util-box plain flex-fill"><div class="d-flex align-items-center justify-content-center">1 / 1</div></div>
+        <div class="ratio ratio-4x3 ls-util-box plain flex-fill"><div class="d-flex align-items-center justify-content-center">4 / 3</div></div>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ratio</code> 建立比例容器，默认 1:1</li>
+      <li><code>.ratio-16x9 / 4x3 / 21x9 / 1x1</code> 预设比例</li>
+      <li><code>.ratio-auto</code> 按内容自适应</li>
+      <li>子元素直接填满容器，通常只有一个</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="ratio ratio-16x9"&gt;
+  &lt;iframe src="https://example.com" title="演示视频" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;div class="ratio ratio-1x1"&gt;
+  &lt;img src="../assets/img/favicon.svg" alt="示例图"&gt;
+&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>比例容器的价值是「先占好位置」：图片和 iframe 加载前就有确定高度，不会把下方内容顶下去。它用 <code>--bs-ratio</code> 计算并让子元素绝对定位填满。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用比例容器：封面图、视频、图表占位。</li>
+        <li>不用比例容器：内容高度本来就不固定（长文、列表），会裁掉内容。</li>
+        <li>不用比例容器：只需要图片按比例裁切时，<code>object-fit:cover</code> 更直接。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.ratio</code></td><td>比例容器</td><td>1 / 1</td><td>否</td><td>子元素填满</td></tr>
+            <tr><td><code>.ratio-16x9</code></td><td>16:9</td><td>--bs-ratio</td><td>否</td><td>视频常用</td></tr>
+            <tr><td><code>.ratio-4x3</code></td><td>4:3</td><td>--bs-ratio</td><td>否</td><td>图集常用</td></tr>
+            <tr><td><code>.ratio-auto</code></td><td>按内容高度</td><td>—</td><td>否</td><td>不裁剪</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>比例与视口无关，窄屏下高度按宽度等比缩小。</li>
+        <li>移动端 21:9 的横幅高度会变得很矮，建议在小屏改用 16:9。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>比例容器里的图片必须有 <code>alt</code>，iframe 必须有 <code>title</code>。</li>
+        <li>装饰性图片用空 <code>alt</code>，不要省略属性。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>ratio 里放了两个子元素？</summary>
+        <div class="ls-collapse-body">它们会重叠。比例容器只适合一个填满的子元素，需要叠放内容时在外层再包一层相对定位。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

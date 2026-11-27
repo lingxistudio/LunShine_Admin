@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>文本截断 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="truncate">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-truncate">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">文本截断</h2>
+        <p class="ls-doc-desc">单行截断用 text-truncate，多行截断用 ls-clamp-2 / ls-clamp-3，两者都需要容器有确定宽度。</p>
+      </div>
+      <span class="ls-doc-tag">.text-truncate / .ls-clamp-*</span>
+    </header>
+    <div class="ls-doc-preview">
+      <p class="ls-util-note">text-truncate（单行）</p>
+      <p class="text-truncate mb-3" style="max-width:260px">这是一段很长的单行文本，用来演示溢出后被省略号截断的效果。</p>
+      <p class="ls-util-note">ls-clamp-2（两行）</p>
+      <p class="ls-clamp-2 mb-3" style="max-width:280px">这是一段较长的多行文本，用来演示两行之后被截断的效果。内容足够长才能看出第二行末尾的省略号，以及被裁掉的第三行。</p>
+      <p class="ls-util-note">ls-clamp-3（三行）</p>
+      <p class="ls-clamp-3" style="max-width:280px">三行截断：这段文字会在第三行结束后收尾。适合卡片描述、列表摘要这类需要限制高度的位置，避免高度参差不齐。</p>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.text-truncate</code> 单行省略，配 <code>overflow:hidden</code></li>
+      <li><code>.ls-clamp-2 / ls-clamp-3</code> 多行省略（<code>-webkit-line-clamp</code>）</li>
+      <li>父级必须有确定宽度，否则不会触发截断</li>
+      <li>flex 子项需要 <code>min-width:0</code> 才能正常收缩</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;p class="text-truncate" style="max-width:260px"&gt;很长的单行文本&lt;/p&gt;
+&lt;p class="ls-clamp-2"&gt;较长的多行文本，超过两行截断&lt;/p&gt;
+
+&lt;div class="d-flex gap-2"&gt;
+  &lt;span class="text-truncate flex-fill"&gt;flex 里截断需要 min-width:0&lt;/span&gt;
+&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>截断解决的是「列表里项目长度不一」的问题。单行用 <code>text-truncate</code>，多行用 <code>.ls-clamp-*</code>（项目自定义，基于 <code>-webkit-line-clamp</code>）。被截断的内容必须能通过 title 或详情页看到全文。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用截断：表格单元格、列表标题、卡片描述。</li>
+        <li>不用截断：正文段落——截断会让信息不完整，改用展开收起。</li>
+        <li>不用截断：按钮文字，改文案或允许换行。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.text-truncate</code></td><td>单行省略</td><td>—</td><td>否</td><td>需要确定宽度</td></tr>
+            <tr><td><code>.ls-clamp-2</code></td><td>两行省略</td><td>—</td><td>否</td><td>项目自定义</td></tr>
+            <tr><td><code>.ls-clamp-3</code></td><td>三行省略</td><td>—</td><td>否</td><td>项目自定义</td></tr>
+            <tr><td><code>min-width:0</code></td><td>允许 flex 子项收缩</td><td>auto</td><td>否</td><td>flex 内截断必需</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>移动端不设固定宽度时，截断会按可用宽度自适应。</li>
+        <li>375px 下多行截断建议不超过 3 行，否则用户难以判断内容是连续的。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>截断后的元素要保留完整文本：配 <code>title</code> 或提供完整详情页。</li>
+        <li>不要用截断隐藏必要信息（如金额、状态），也不要用 <code>aria-hidden</code> 掩盖被裁内容。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>flex 里 text-truncate 不生效？</summary>
+        <div class="ls-collapse-body">flex 子项默认 <code>min-width:auto</code>，加 <code>min-width:0</code> 或 <code>min-w-0</code> 才能收缩。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>背景 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="background">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-background">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">背景</h2>
+        <p class="ls-doc-desc">背景工具类分四组：层级底色 bg-1…4、语义实色 bg-primary、低饱和 bg-subtle-*、以及 bg-transparent 与 bg-opacity-*。</p>
+      </div>
+      <span class="ls-doc-tag">.bg-*</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-util-grid">
+        <div class="ls-util-swatch bg-1">bg-1</div>
+        <div class="ls-util-swatch bg-2">bg-2</div>
+        <div class="ls-util-swatch bg-3">bg-3</div>
+        <div class="ls-util-swatch bg-4">bg-4</div>
+        <div class="ls-util-swatch bg-body">bg-body</div>
+        <div class="ls-util-swatch bg-transparent">transparent</div>
+      </div>
+      <p class="ls-util-note">语义底色：subtle 用于大面积，实色用于小面积强调。</p>
+      <div class="ls-util-grid">
+        <div class="ls-util-swatch bg-subtle-primary">subtle-primary</div>
+        <div class="ls-util-swatch bg-subtle-success">subtle-success</div>
+        <div class="ls-util-swatch bg-subtle-warning">subtle-warning</div>
+        <div class="ls-util-swatch bg-subtle-danger">subtle-danger</div>
+        <div class="ls-util-swatch bg-primary">primary</div>
+        <div class="ls-util-swatch bg-success">success</div>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.bg-1…4</code> 层级底色，1 最浅、4 最重，随明暗主题翻转</li>
+      <li><code>.bg-primary / success / warning / danger / info</code> 语义实色</li>
+      <li><code>.bg-subtle-*</code> 低饱和底色，用于提示条、选区、标签</li>
+      <li><code>.bg-body / bg-transparent</code> 画布底色与透明</li>
+      <li><code>.bg-opacity-10…100</code> 背景透明度</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="bg-2 p-3 rounded-2"&gt;层级底色&lt;/div&gt;
+&lt;div class="bg-subtle-primary p-3 rounded-2"&gt;低饱和强调&lt;/div&gt;
+&lt;div class="bg-transparent"&gt;透明&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>背景色全部来自主题变量，换主色、切明暗时会自动跟着变，不要写死十六进制色值。大面积底色用 <code>bg-subtle-*</code> 或 <code>bg-1…4</code>，实色只用于小面积强调，否则文字对比度很难保证。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用背景类：区块区分、状态底色、悬停态。</li>
+        <li>用 <code>bg-subtle-*</code>：提示条、标签、选中行。</li>
+        <li>不用背景实色包大段文字：实色底上的正文对比度通常不足 4.5:1。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.bg-1…4</code></td><td>层级底色</td><td>随主题</td><td>否</td><td>越深层级越高</td></tr>
+            <tr><td><code>.bg-body</code></td><td>画布底色</td><td>--bs-bg-body</td><td>否</td><td>与页面同底</td></tr>
+            <tr><td><code>.bg-subtle-primary</code></td><td>低饱和主色底</td><td>--bs-theme-bg-subtle</td><td>否</td><td>跟随主题色</td></tr>
+            <tr><td><code>.bg-primary</code></td><td>主色实底</td><td>--bs-primary-bg</td><td>否</td><td>文字需配 fg-contrast-*</td></tr>
+            <tr><td><code>.bg-opacity-50</code></td><td>半透明</td><td>1</td><td>否</td><td>只改 alpha，不改色相</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>背景类支持断点前缀，可按断点切换状态底色。</li>
+        <li>暗色主题下 <code>bg-1…4</code> 自动加深，无需单独写规则。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>底色与文字对比度需 ≥ 4.5:1，实色底务必配 <code>fg-contrast-*</code> 前景色。</li>
+        <li>不要只用底色表达状态，同时给出图标或文字。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>为什么 bg-primary 上的字看不清？</summary>
+        <div class="ls-collapse-body">实色底需要用 <code>fg-contrast-primary</code>，它会按底色亮度给出白字或深字。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>主题调色盘 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="palette">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-palette">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">主题调色盘</h2>
+        <p class="ls-doc-desc">调色盘改的是主色 --ls-brand，一个主色派生 15 个变量；「侧栏与顶栏跟随主题色」开关打开时，侧栏与顶栏同源染色，关闭则回到简约白。</p>
+      </div>
+      <span class="ls-doc-tag">LS.setAccent</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">预设</span>
+        <button type="button" class="ls-swatch" style="background:#2563eb" data-ls-accent-sample="#2563eb" aria-label="蓝色"></button>
+        <button type="button" class="ls-swatch" style="background:#10b981" data-ls-accent-sample="#10b981" aria-label="绿色"></button>
+        <button type="button" class="ls-swatch" style="background:#f97316" data-ls-accent-sample="#f97316" aria-label="橙色"></button>
+        <button type="button" class="ls-swatch" style="background:#ef4444" data-ls-accent-sample="#ef4444" aria-label="红色"></button>
+        <button type="button" class="ls-swatch" style="background:#a855f7" data-ls-accent-sample="#a855f7" aria-label="紫色"></button>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">效果</span>
+        <button type="button" class="btn-solid theme-primary btn-sm">主要按钮</button>
+        <button type="button" class="btn-outline theme-primary btn-sm">描边按钮</button>
+        <span class="ls-badge" style="background:var(--ls-brand-weak); color:var(--ls-brand-deep)">徽章</span>
+        <a href="#doc-palette">链接</a>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">当前值</span>
+        <strong data-ls-accent-value>#2563EB</strong>
+        <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-set-tint="on">侧栏染色：开</button>
+        <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-set-tint="off">侧栏染色：关</button>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>LS.setAccent(hex, broadcast)</code> 设置主色，非法值返回 false</li>
+      <li><code>LS.getAccent()</code> 读取当前主色</li>
+      <li><code>LS.setTint(on)</code> / <code>LS.getTint()</code> 侧栏与顶栏染色开关</li>
+      <li><code>LS.ACCENT_PRESETS</code> 12 个预设色</li>
+      <li>派生变量写入 <code>#ls-accent-style</code>，含 <code>[data-ls-tint="on"]</code> 一组</li>
+      <li>色值保存在 <code>localStorage.ls-accent</code>，开关存在 <code>ls-tint</code></li>
+    </ul>
+    <pre class="ls-doc-code">LS.setAccent('#10b981');     // 只换品牌色
+LS.setTint(true);            // 侧栏与顶栏一起染色
+LS.setTint(false);           // 回到简约白中性皮肤</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>调色盘让产品上线前不必改代码就能换品牌色。做法是只维护一个主色，其余 15 个色值（悬停、加深、浅底、边框、焦点环、按钮前景）全部由它派生，浅色与深色各一套。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用调色盘：交付给客户前按 CI 换色，或让用户自选主题色。</li>
+        <li>用 <code>--ls-brand</code> 直接写死：只在确定永远不换色的静态站点。</li>
+        <li>不用：给每个组件单独设置颜色，会绕开派生逻辑导致明暗不一致。</li>
+        <li>不用：染色开关与明暗主题混为一谈，两者控制的是不同维度。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>setAccent(hex)</code></td><td>设置主色</td><td>—</td><td>是</td><td>支持 #rgb / #rrggbb</td></tr>
+            <tr><td><code>setTint(on)</code></td><td>侧栏染色</td><td>on</td><td>否</td><td>关闭回中性皮肤</td></tr>
+            <tr><td><code>--ls-brand</code></td><td>主色变量</td><td>#2563eb</td><td>—</td><td>唯一定义点</td></tr>
+            <tr><td><code>--ls-sidebar-*</code></td><td>侧栏变量</td><td>中性</td><td>—</td><td>染色时被覆盖</td></tr>
+            <tr><td><code>broadcast</code></td><td>同步 iframe</td><td>true</td><td>否</td><td>调色与染色都会同步</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>调色盘面板宽 272px，窄屏不超出视口。</li>
+        <li>色块 6 列栅格，窄屏自动降列。</li>
+        <li>触屏点色块直接生效，不需要二次确认。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>每个色块要有 <code>aria-label</code> 说明颜色名，不能只有色块。</li>
+        <li>自定义取色器旁边保留 HEX 输入框，键盘用户可以不依赖取色器。</li>
+        <li>换色后正文对比度不能下降，<code>--bs-primary-contrast</code> 会按亮度自动取白字或深字。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>为什么换色后侧栏没变？</summary>
+        <div class="ls-collapse-body">检查调色盘里的「侧栏与顶栏跟随主题色」开关；关闭时侧栏刻意保持中性色，避免整页染色。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>换色后按钮还是旧颜色？</summary>
+        <div class="ls-collapse-body">多半是缓存拿到了旧的 <code>lunshine.css</code>，确认资源版本号已更新。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

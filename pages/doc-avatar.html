@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>头像 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="avatar">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-avatar">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">头像</h2>
+        <p class="ls-doc-desc">文字头像用 .ls-avatar-fluid，尺寸 sm / 默认 / lg，方形加 .square；叠放用 .ls-avatar-group，在线状态用 .ls-avatar-dot。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-avatar-fluid</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">尺寸</span>
+        <span class="ls-avatar-fluid sm">LS</span>
+        <span class="ls-avatar-fluid">LS</span>
+        <span class="ls-avatar-fluid lg">LS</span>
+        <span class="ls-avatar-fluid square">LS</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">叠放 / 状态</span>
+        <span class="ls-avatar-group">
+          <span class="ls-avatar-fluid sm">A</span>
+          <span class="ls-avatar-fluid sm">B</span>
+          <span class="ls-avatar-fluid sm">C</span>
+          <span class="ls-avatar-fluid sm">+6</span>
+        </span>
+        <span class="ls-avatar-fluid ls-avatar-dot">LS</span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-avatar-fluid</code> 文字头像，取品牌浅底</li>
+      <li><code>.sm</code> / <code>.lg</code> 尺寸，<code>.square</code> 方形</li>
+      <li><code>.ls-avatar-group</code> 叠放，自动加描边间隔</li>
+      <li><code>.ls-avatar-dot</code> 右下角在线状态点</li>
+      <li>v6 另有原生 <code>.avatar</code> 系列（支持图片与 <code>.avatar-stack</code>）</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;span class="ls-avatar-fluid lg"&gt;LS&lt;/span&gt;
+&lt;span class="ls-avatar-group"&gt;
+  &lt;span class="ls-avatar-fluid sm"&gt;A&lt;/span&gt;
+  &lt;span class="ls-avatar-fluid sm"&gt;B&lt;/span&gt;
+&lt;/span&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>没有头像图时用文字头像兜底，取名字首字母或两字缩写。头像本身不参与主题色切换逻辑，但浅底读的是 <code>--ls-brand-weak</code>，所以会跟随主色。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用文字头像：用户没上传图片，或列表里只需要区分人。</li>
+        <li>用叠放：协作成员、参与人列表，超过 4 个用 <code>+N</code> 收尾。</li>
+        <li>不用：把 logo 塞进头像位，logo 用 <code>.ls-brand-logo</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-avatar-fluid</code></td><td>文字头像</td><td>34px</td><td>是</td><td>圆形，浅品牌底 + 深品牌字</td></tr>
+            <tr><td><code>sm / lg</code></td><td>尺寸</td><td>34px</td><td>否</td><td>26px / 44px</td></tr>
+            <tr><td><code>square</code></td><td>形状</td><td>圆形</td><td>否</td><td>9px 圆角方形</td></tr>
+            <tr><td><code>ls-avatar-group</code></td><td>叠放容器</td><td>—</td><td>否</td><td>子项左移 8px 并加 2px 描边</td></tr>
+            <tr><td><code>ls-avatar-dot</code></td><td>在线点</td><td>—</td><td>否</td><td>状态点固定绿色，不随主题色</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>头像尺寸不随断点变化，避免列表行高跳动。</li>
+        <li>叠放在窄屏最多显示 3 个，其余走 <code>+N</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>纯装饰头像加 <code>aria-hidden="true"</code>；有语义的补 <code>aria-label="张三"</code>。</li>
+        <li>在线状态不要只靠圆点，同时给文字或 <code>title</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>头像里的文字取几个字？</summary>
+        <div class="ls-collapse-body">中文取 2 个字，英文取首字母大写，超过就截断；不要用全名，尺寸撑不住。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

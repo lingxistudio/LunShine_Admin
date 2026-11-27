@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>登录界面样式总览 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-auth-page">
+
+<div class="ls-auth-tools">
+  <button type="button" class="ls-icon-btn" data-ls-theme-toggle title="切换主题" aria-label="切换主题">
+    <svg class="ls-icon"><use href="#ls-i-moon"></use></svg>
+  </button>
+  <a class="ls-icon-btn" href="../index.html" title="返回控制台" aria-label="返回控制台">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </a>
+</div>
+
+<main class="ls-auth-index">
+  <div class="ls-auth-index-inner">
+    <header class="ls-auth-index-head">
+      <h1>登录界面样式</h1>
+      <p>
+        6 套登录版式共用同一套主题变量，切换主色与明暗主题时全部跟随，无需改样式。
+        选中一套后，把对应页面的结构复制到 <code>login.html</code> 即可作为项目默认登录页。
+      </p>
+    </header>
+
+    <div class="ls-auth-grid">
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb ls-auth-thumb--split">
+          <div class="t-a"></div>
+          <div class="t-b" style="background:var(--ls-card-bg)"></div>
+          <span class="t-bar" style="left:58%;top:36px;width:28%;height:5px"></span>
+          <span class="t-bar" style="left:58%;top:48px;width:20%;height:4px"></span>
+          <span class="t-accent" style="left:58%;top:64px;width:28%;height:9px"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>左右分栏</h2>
+          <p>左侧品牌渐变墙 + 右侧表单，后台最常用的版式，信息量最大。</p>
+          <div class="ls-auth-tile-foot">
+            <code>login.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="../login.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb ls-auth--grid">
+          <span class="t-bar" style="left:50%;top:26px;width:26px;height:26px;margin-left:-13px;border-radius:8px;opacity:.5"></span>
+          <span class="t-bar" style="left:50%;top:62px;width:37%;height:6px;margin-left:-18.5%"></span>
+          <span class="t-bar" style="left:50%;top:76px;width:26%;height:4px;margin-left:-13%"></span>
+          <span class="t-accent" style="left:50%;top:94px;width:30%;height:10px;margin-left:-15%"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>居中卡片</h2>
+          <p>细网格画布 + 悬浮卡片，带其他登录方式与忘记密码，落地页最稳的一种。</p>
+          <div class="ls-auth-tile-foot">
+            <code>pages/login-card.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="login-card.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb" style="background:linear-gradient(150deg,#2a3d8f,#101229)">
+          <span style="position:absolute;left:50%;top:22px;width:62%;height:88px;margin-left:-31%;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)"></span>
+          <span style="position:absolute;left:50%;top:38px;width:34%;height:5px;margin-left:-17%;border-radius:2px;background:rgba(255,255,255,.6)"></span>
+          <span style="position:absolute;left:50%;top:54px;width:50%;height:9px;margin-left:-25%;border-radius:3px;background:rgba(255,255,255,.24)"></span>
+          <span style="position:absolute;left:50%;top:70px;width:50%;height:9px;margin-left:-25%;border-radius:3px;background:rgba(255,255,255,.24)"></span>
+          <span style="position:absolute;left:50%;top:90px;width:50%;height:10px;margin-left:-25%;border-radius:3px;background:#7fb6ff"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>沉浸玻璃</h2>
+          <p>深色渐变画布 + 毛玻璃卡片，视觉冲击强，适合产品宣传或大屏入口。</p>
+          <div class="ls-auth-tile-foot">
+            <code>pages/login-immersive.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="login-immersive.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb" style="background:var(--ls-card-bg)">
+          <span class="t-accent" style="left:22px;top:26px;width:26px;height:26px;border-radius:8px"></span>
+          <span class="t-bar" style="left:22px;top:64px;width:30px;height:4px"></span>
+          <span class="t-bar" style="left:60px;top:60px;width:52%;height:1px;opacity:.5"></span>
+          <span class="t-bar" style="left:22px;top:84px;width:34px;height:4px"></span>
+          <span class="t-bar" style="left:60px;top:80px;width:52%;height:1px;opacity:.5"></span>
+          <span class="t-accent" style="left:22px;top:104px;width:62%;height:9px"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>极简下划线</h2>
+          <p>纯排版、无卡片无阴影，输入框只用下边框。适合内部工具或极简风格产品。</p>
+          <div class="ls-auth-tile-foot">
+            <code>pages/login-minimal.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="login-minimal.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb" style="grid-template-columns:1fr 40%">
+          <div class="t-a"></div>
+          <div class="t-b" style="background:var(--ls-card-bg);border-left:1px solid var(--ls-border)"></div>
+          <span class="t-bar" style="left:16px;top:34px;width:34%;height:5px;background:#fff;opacity:.75"></span>
+          <span class="t-bar" style="left:16px;top:52px;width:46%;height:4px;background:#fff;opacity:.4"></span>
+          <span class="t-bar" style="left:68%;top:40px;width:22%;height:4px"></span>
+          <span class="t-bar" style="left:68%;top:56px;width:22%;height:4px"></span>
+          <span class="t-accent" style="left:68%;top:74px;width:22%;height:9px"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>侧滑面板</h2>
+          <p>左侧品牌视觉墙承载卖点与数据，右侧表单贴边成面板，横向空间利用充分。</p>
+          <div class="ls-auth-tile-foot">
+            <code>pages/login-panel.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="login-panel.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ls-auth-tile">
+        <div class="ls-auth-thumb" style="display:block">
+          <span style="position:absolute;left:50%;top:18px;width:66%;height:12px;margin-left:-33%;border-radius:6px;background:var(--ls-page-bg);border:1px solid var(--ls-border)"></span>
+          <span class="t-accent" style="left:50%;top:20px;width:30%;height:8px;margin-left:-32%"></span>
+          <span class="t-bar" style="left:50%;top:44px;width:58%;height:9px;margin-left:-29%;border-radius:3px"></span>
+          <span class="t-bar" style="left:50%;top:60px;width:58%;height:9px;margin-left:-29%;border-radius:3px"></span>
+          <span class="t-accent" style="left:50%;top:80px;width:58%;height:10px;margin-left:-29%"></span>
+          <span class="t-bar" style="left:50%;top:100px;width:38%;height:4px;margin-left:-19%"></span>
+        </div>
+        <div class="ls-auth-tile-body">
+          <h2>登录 / 注册切换</h2>
+          <p>胶囊 tab 在同一张卡片内切换登录与注册，注册面板含协议勾选与密码规则提示。</p>
+          <div class="ls-auth-tile-foot">
+            <code>pages/login-tabs.html</code>
+            <a class="btn-outline theme-primary btn-sm" href="login-tabs.html">预览</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="ls-auth-foot" style="border-top:1px dashed var(--ls-border); margin-top:26px">
+      LunShine_Admin V1.0.0 · MIT License · 厦门市集美区泠曦云网络科技有限责任公司
+    </p>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+</body>
+</html>

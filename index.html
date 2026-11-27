@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<meta name="description" content="LunShine_Admin V1.0.0 - 基于 Bootstrap 6.0.0-alpha.2 的轻量后台管理模板，开发公司：厦门市集美区泠曦云网络科技有限责任公司">
+<title>控制台 - LunShine_Admin</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-layout-page">
+
+<div class="ls-layout">
+  <!-- 左侧菜单：首页 + 组件文档，组件按分组多级展开 -->
+  <aside class="ls-sidebar">
+    <div class="ls-brand">
+      <span class="ls-brand-logo">LS</span>
+      <span class="ls-brand-name">LunShine<small>ADMIN V1.0.0</small></span>
+    </div>
+
+    <nav class="ls-menu" aria-label="主菜单">
+      <a class="ls-menu-item" href="pages/console.html" data-url="pages/console.html" data-title="控制台">
+        <svg class="ls-icon"><use href="#ls-i-dashboard"></use></svg>
+        <span class="ls-menu-text">首页</span>
+      </a>
+
+      <div class="ls-menu-group">组件文档</div>
+
+      <a class="ls-menu-item" href="pages/components.html" data-url="pages/components.html" data-title="组件总览">
+        <svg class="ls-icon"><use href="#ls-i-layer"></use></svg>
+        <span class="ls-menu-text">组件总览</span>
+      </a>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">基础</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-layout.html" data-url="pages/doc-layout.html" data-title="布局与栅格"><span class="ls-menu-text">布局与栅格</span></a>
+        <a class="ls-menu-item" href="pages/doc-card.html" data-url="pages/doc-card.html" data-title="卡片"><span class="ls-menu-text">卡片</span></a>
+        <a class="ls-menu-item" href="pages/doc-stat.html" data-url="pages/doc-stat.html" data-title="统计卡"><span class="ls-menu-text">统计卡</span></a>
+        <a class="ls-menu-item" href="pages/doc-typography.html" data-url="pages/doc-typography.html" data-title="文字排版"><span class="ls-menu-text">文字排版</span></a>
+        <a class="ls-menu-item" href="pages/doc-icon.html" data-url="pages/doc-icon.html" data-title="图标"><span class="ls-menu-text">图标</span></a>
+        <a class="ls-menu-item" href="pages/doc-color.html" data-url="pages/doc-color.html" data-title="色彩"><span class="ls-menu-text">色彩</span></a>
+        <a class="ls-menu-item" href="pages/doc-divider.html" data-url="pages/doc-divider.html" data-title="分割线"><span class="ls-menu-text">分割线</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">布局与响应式</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-breakpoints.html" data-url="pages/doc-breakpoints.html" data-title="断点"><span class="ls-menu-text">断点</span></a>
+        <a class="ls-menu-item" href="pages/doc-container.html" data-url="pages/doc-container.html" data-title="容器"><span class="ls-menu-text">容器</span></a>
+        <a class="ls-menu-item" href="pages/doc-grid.html" data-url="pages/doc-grid.html" data-title="栅格与列"><span class="ls-menu-text">栅格与列</span></a>
+        <a class="ls-menu-item" href="pages/doc-gutters.html" data-url="pages/doc-gutters.html" data-title="沟槽"><span class="ls-menu-text">沟槽</span></a>
+        <a class="ls-menu-item" href="pages/doc-display.html" data-url="pages/doc-display.html" data-title="显示属性"><span class="ls-menu-text">显示属性</span></a>
+        <a class="ls-menu-item" href="pages/doc-flex.html" data-url="pages/doc-flex.html" data-title="弹性布局"><span class="ls-menu-text">弹性布局</span></a>
+        <a class="ls-menu-item" href="pages/doc-spacing.html" data-url="pages/doc-spacing.html" data-title="间距"><span class="ls-menu-text">间距</span></a>
+        <a class="ls-menu-item" href="pages/doc-sizing.html" data-url="pages/doc-sizing.html" data-title="尺寸"><span class="ls-menu-text">尺寸</span></a>
+        <a class="ls-menu-item" href="pages/doc-position.html" data-url="pages/doc-position.html" data-title="定位与层叠"><span class="ls-menu-text">定位与层叠</span></a>
+        <a class="ls-menu-item" href="pages/doc-overflow.html" data-url="pages/doc-overflow.html" data-title="溢出处理"><span class="ls-menu-text">溢出处理</span></a>
+        <a class="ls-menu-item" href="pages/doc-align.html" data-url="pages/doc-align.html" data-title="垂直对齐"><span class="ls-menu-text">垂直对齐</span></a>
+        <a class="ls-menu-item" href="pages/doc-visibility.html" data-url="pages/doc-visibility.html" data-title="可见性"><span class="ls-menu-text">可见性</span></a>
+        <a class="ls-menu-item" href="pages/doc-ratio.html" data-url="pages/doc-ratio.html" data-title="比例"><span class="ls-menu-text">比例</span></a>
+        <a class="ls-menu-item" href="pages/doc-float.html" data-url="pages/doc-float.html" data-title="浮动与清除"><span class="ls-menu-text">浮动与清除</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">实用程序</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-background.html" data-url="pages/doc-background.html" data-title="背景"><span class="ls-menu-text">背景</span></a>
+        <a class="ls-menu-item" href="pages/doc-border.html" data-url="pages/doc-border.html" data-title="边框"><span class="ls-menu-text">边框</span></a>
+        <a class="ls-menu-item" href="pages/doc-shadow.html" data-url="pages/doc-shadow.html" data-title="阴影"><span class="ls-menu-text">阴影</span></a>
+        <a class="ls-menu-item" href="pages/doc-opacity.html" data-url="pages/doc-opacity.html" data-title="不透明度"><span class="ls-menu-text">不透明度</span></a>
+        <a class="ls-menu-item" href="pages/doc-text-utils.html" data-url="pages/doc-text-utils.html" data-title="文本工具"><span class="ls-menu-text">文本工具</span></a>
+        <a class="ls-menu-item" href="pages/doc-link.html" data-url="pages/doc-link.html" data-title="彩色链接"><span class="ls-menu-text">彩色链接</span></a>
+        <a class="ls-menu-item" href="pages/doc-truncate.html" data-url="pages/doc-truncate.html" data-title="文本截断"><span class="ls-menu-text">文本截断</span></a>
+        <a class="ls-menu-item" href="pages/doc-stretched-link.html" data-url="pages/doc-stretched-link.html" data-title="延伸链接"><span class="ls-menu-text">延伸链接</span></a>
+        <a class="ls-menu-item" href="pages/doc-interaction.html" data-url="pages/doc-interaction.html" data-title="交互"><span class="ls-menu-text">交互</span></a>
+        <a class="ls-menu-item" href="pages/doc-image.html" data-url="pages/doc-image.html" data-title="图片与图注"><span class="ls-menu-text">图片与图注</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">通用</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-button.html" data-url="pages/doc-button.html" data-title="按钮"><span class="ls-menu-text">按钮</span></a>
+        <a class="ls-menu-item" href="pages/doc-tag.html" data-url="pages/doc-tag.html" data-title="标签"><span class="ls-menu-text">标签</span></a>
+        <a class="ls-menu-item" href="pages/doc-badge.html" data-url="pages/doc-badge.html" data-title="徽章与状态"><span class="ls-menu-text">徽章与状态</span></a>
+        <a class="ls-menu-item" href="pages/doc-avatar.html" data-url="pages/doc-avatar.html" data-title="头像"><span class="ls-menu-text">头像</span></a>
+        <a class="ls-menu-item" href="pages/doc-alert.html" data-url="pages/doc-alert.html" data-title="提示条"><span class="ls-menu-text">提示条</span></a>
+        <a class="ls-menu-item" href="pages/doc-progress.html" data-url="pages/doc-progress.html" data-title="进度与加载"><span class="ls-menu-text">进度与加载</span></a>
+        <a class="ls-menu-item" href="pages/doc-loading.html" data-url="pages/doc-loading.html" data-title="加载态"><span class="ls-menu-text">加载态</span></a>
+        <a class="ls-menu-item" href="pages/doc-skeleton.html" data-url="pages/doc-skeleton.html" data-title="骨架屏"><span class="ls-menu-text">骨架屏</span></a>
+        <a class="ls-menu-item" href="pages/doc-empty.html" data-url="pages/doc-empty.html" data-title="空状态"><span class="ls-menu-text">空状态</span></a>
+        <a class="ls-menu-item" href="pages/doc-button-group.html" data-url="pages/doc-button-group.html" data-title="按钮组"><span class="ls-menu-text">按钮组</span></a>
+        <a class="ls-menu-item" href="pages/doc-close-btn.html" data-url="pages/doc-close-btn.html" data-title="关闭按钮"><span class="ls-menu-text">关闭按钮</span></a>
+        <a class="ls-menu-item" href="pages/doc-placeholder.html" data-url="pages/doc-placeholder.html" data-title="占位符"><span class="ls-menu-text">占位符</span></a>
+        <a class="ls-menu-item" href="pages/doc-callout.html" data-url="pages/doc-callout.html" data-title="标注"><span class="ls-menu-text">标注</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">数据展示</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-table.html" data-url="pages/doc-table.html" data-title="数据表格"><span class="ls-menu-text">数据表格</span></a>
+        <a class="ls-menu-item" href="pages/doc-list.html" data-url="pages/doc-list.html" data-title="列表"><span class="ls-menu-text">列表</span></a>
+        <a class="ls-menu-item" href="pages/doc-descriptions.html" data-url="pages/doc-descriptions.html" data-title="描述列表"><span class="ls-menu-text">描述列表</span></a>
+        <a class="ls-menu-item" href="pages/doc-timeline.html" data-url="pages/doc-timeline.html" data-title="时间线"><span class="ls-menu-text">时间线</span></a>
+        <a class="ls-menu-item" href="pages/doc-tree.html" data-url="pages/doc-tree.html" data-title="树形"><span class="ls-menu-text">树形</span></a>
+        <a class="ls-menu-item" href="pages/doc-collapse.html" data-url="pages/doc-collapse.html" data-title="折叠面板"><span class="ls-menu-text">折叠面板</span></a>
+        <a class="ls-menu-item" href="pages/doc-carousel.html" data-url="pages/doc-carousel.html" data-title="轮播"><span class="ls-menu-text">轮播</span></a>
+        <a class="ls-menu-item" href="pages/doc-tabs.html" data-url="pages/doc-tabs.html" data-title="标签页"><span class="ls-menu-text">标签页</span></a>
+        <a class="ls-menu-item" href="pages/doc-qrcode.html" data-url="pages/doc-qrcode.html" data-title="二维码"><span class="ls-menu-text">二维码</span></a>
+        <a class="ls-menu-item" href="pages/doc-watermark.html" data-url="pages/doc-watermark.html" data-title="水印"><span class="ls-menu-text">水印</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">表单</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-form.html" data-url="pages/doc-form.html" data-title="输入控件"><span class="ls-menu-text">输入控件</span></a>
+        <a class="ls-menu-item" href="pages/doc-choice.html" data-url="pages/doc-choice.html" data-title="选择控件"><span class="ls-menu-text">选择控件</span></a>
+        <a class="ls-menu-item" href="pages/doc-switch-row.html" data-url="pages/doc-switch-row.html" data-title="设置行"><span class="ls-menu-text">设置行</span></a>
+        <a class="ls-menu-item" href="pages/doc-slider.html" data-url="pages/doc-slider.html" data-title="滑块"><span class="ls-menu-text">滑块</span></a>
+        <a class="ls-menu-item" href="pages/doc-rate.html" data-url="pages/doc-rate.html" data-title="评分"><span class="ls-menu-text">评分</span></a>
+        <a class="ls-menu-item" href="pages/doc-upload.html" data-url="pages/doc-upload.html" data-title="上传"><span class="ls-menu-text">上传</span></a>
+        <a class="ls-menu-item" href="pages/doc-datepicker.html" data-url="pages/doc-datepicker.html" data-title="日期与时间选择"><span class="ls-menu-text">日期与时间选择</span></a>
+        <a class="ls-menu-item" href="pages/doc-select.html" data-url="pages/doc-select.html" data-title="下拉选框"><span class="ls-menu-text">下拉选框</span></a>
+        <a class="ls-menu-item" href="pages/doc-input-group.html" data-url="pages/doc-input-group.html" data-title="输入组"><span class="ls-menu-text">输入组</span></a>
+        <a class="ls-menu-item" href="pages/doc-floating.html" data-url="pages/doc-floating.html" data-title="浮动标签"><span class="ls-menu-text">浮动标签</span></a>
+        <a class="ls-menu-item" href="pages/doc-validation.html" data-url="pages/doc-validation.html" data-title="表单验证"><span class="ls-menu-text">表单验证</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">导航</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-steps.html" data-url="pages/doc-steps.html" data-title="步骤条"><span class="ls-menu-text">步骤条</span></a>
+        <a class="ls-menu-item" href="pages/doc-breadcrumb.html" data-url="pages/doc-breadcrumb.html" data-title="面包屑"><span class="ls-menu-text">面包屑</span></a>
+        <a class="ls-menu-item" href="pages/doc-pagination.html" data-url="pages/doc-pagination.html" data-title="分页"><span class="ls-menu-text">分页</span></a>
+        <a class="ls-menu-item" href="pages/doc-backtop.html" data-url="pages/doc-backtop.html" data-title="回到顶部"><span class="ls-menu-text">回到顶部</span></a>
+        <a class="ls-menu-item" href="pages/doc-navbar.html" data-url="pages/doc-navbar.html" data-title="导航栏"><span class="ls-menu-text">导航栏</span></a>
+        <a class="ls-menu-item" href="pages/doc-scroller.html" data-url="pages/doc-scroller.html" data-title="滑动容器"><span class="ls-menu-text">滑动容器</span></a>
+        <a class="ls-menu-item" href="pages/doc-scrollspy.html" data-url="pages/doc-scrollspy.html" data-title="滚动监听"><span class="ls-menu-text">滚动监听</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">浮层</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-dialog.html" data-url="pages/doc-dialog.html" data-title="对话框"><span class="ls-menu-text">对话框</span></a>
+        <a class="ls-menu-item" href="pages/doc-drawer.html" data-url="pages/doc-drawer.html" data-title="抽屉"><span class="ls-menu-text">抽屉</span></a>
+        <a class="ls-menu-item" href="pages/doc-menu.html" data-url="pages/doc-menu.html" data-title="下拉菜单"><span class="ls-menu-text">下拉菜单</span></a>
+        <a class="ls-menu-item" href="pages/doc-tooltip.html" data-url="pages/doc-tooltip.html" data-title="文字提示"><span class="ls-menu-text">文字提示</span></a>
+        <a class="ls-menu-item" href="pages/doc-popover.html" data-url="pages/doc-popover.html" data-title="气泡卡片"><span class="ls-menu-text">气泡卡片</span></a>
+        <a class="ls-menu-item" href="pages/doc-toast.html" data-url="pages/doc-toast.html" data-title="轻提示"><span class="ls-menu-text">轻提示</span></a>
+        <a class="ls-menu-item" href="pages/doc-notification.html" data-url="pages/doc-notification.html" data-title="通知提醒"><span class="ls-menu-text">通知提醒</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">反馈</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-result.html" data-url="pages/doc-result.html" data-title="结果页"><span class="ls-menu-text">结果页</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">支付与品牌</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-pay.html" data-url="pages/doc-pay.html" data-title="支付方式图标"><span class="ls-menu-text">支付方式图标</span></a>
+        <a class="ls-menu-item" href="pages/doc-crypto.html" data-url="pages/doc-crypto.html" data-title="加密货币图标"><span class="ls-menu-text">加密货币图标</span></a>
+      </div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <span class="ls-menu-text">主题与接口</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/doc-theme.html" data-url="pages/doc-theme.html" data-title="明暗主题"><span class="ls-menu-text">明暗主题</span></a>
+        <a class="ls-menu-item" href="pages/doc-palette.html" data-url="pages/doc-palette.html" data-title="主题调色盘"><span class="ls-menu-text">主题调色盘</span></a>
+        <a class="ls-menu-item" href="pages/doc-api.html" data-url="pages/doc-api.html" data-title="JavaScript API"><span class="ls-menu-text">JavaScript API</span></a>
+        <a class="ls-menu-item" href="pages/doc-data.html" data-url="pages/doc-data.html" data-title="data-* 属性"><span class="ls-menu-text">data-* 属性</span></a>
+      </div>
+
+      <div class="ls-menu-group">示例界面</div>
+
+      <a class="ls-menu-item ls-menu-parent" href="#" data-ls-submenu>
+        <svg class="ls-icon"><use href="#ls-i-lock"></use></svg>
+        <span class="ls-menu-text">登录界面</span>
+        <svg class="ls-icon ls-menu-arrow"><use href="#ls-i-chevronRight"></use></svg>
+      </a>
+      <div class="ls-menu-sub">
+        <a class="ls-menu-item" href="pages/login-styles.html" data-url="pages/login-styles.html" data-title="登录界面样式"><span class="ls-menu-text">样式总览</span></a>
+        <a class="ls-menu-item" href="login.html" data-url="login.html" data-title="登录 · 默认分栏"><span class="ls-menu-text">默认分栏</span></a>
+        <a class="ls-menu-item" href="pages/login-card.html" data-url="pages/login-card.html" data-title="登录 · 居中卡片"><span class="ls-menu-text">居中卡片</span></a>
+        <a class="ls-menu-item" href="pages/login-immersive.html" data-url="pages/login-immersive.html" data-title="登录 · 沉浸玻璃"><span class="ls-menu-text">沉浸玻璃</span></a>
+        <a class="ls-menu-item" href="pages/login-minimal.html" data-url="pages/login-minimal.html" data-title="登录 · 极简下划线"><span class="ls-menu-text">极简下划线</span></a>
+        <a class="ls-menu-item" href="pages/login-panel.html" data-url="pages/login-panel.html" data-title="登录 · 侧滑面板"><span class="ls-menu-text">侧滑面板</span></a>
+        <a class="ls-menu-item" href="pages/login-tabs.html" data-url="pages/login-tabs.html" data-title="登录 · 注册切换"><span class="ls-menu-text">登录注册切换</span></a>
+      </div>
+
+      <a class="ls-menu-item" href="pages/error-404.html" data-url="pages/error-404.html" data-title="异常页">
+        <svg class="ls-icon"><use href="#ls-i-warning"></use></svg>
+        <span class="ls-menu-text">异常页</span>
+      </a>
+    </nav>
+
+    <div class="ls-sidebar-foot">
+      <strong title="厦门市集美区泠曦云网络科技有限责任公司">厦门市集美区泠曦云网络科技有限责任公司</strong>
+      <span>LunShine_Admin V1.0.0 · MIT License</span>
+    </div>
+  </aside>
+
+  <!-- 右侧主体 -->
+  <div class="ls-main">
+    <header class="ls-header">
+      <button type="button" class="ls-icon-btn" data-ls-fold title="折叠 / 展开菜单" aria-label="折叠菜单">
+        <svg class="ls-icon"><use href="#ls-i-fold"></use></svg>
+      </button>
+
+      <div class="ls-breadcrumb" data-ls-crumb>
+        <span>首页</span>
+        <svg class="ls-icon ls-icon-sm"><use href="#ls-i-chevronRight"></use></svg>
+        <strong>控制台</strong>
+      </div>
+
+      <form class="ls-header-search" role="search" onsubmit="return false">
+        <svg class="ls-icon"><use href="#ls-i-search"></use></svg>
+        <input type="search" class="form-control" placeholder="搜索组件…" data-ls-search aria-label="搜索">
+      </form>
+
+      <div class="ls-header-actions">
+        <button type="button" class="ls-icon-btn" data-ls-theme-toggle title="切换主题" aria-label="切换主题">
+          <svg class="ls-icon"><use href="#ls-i-moon"></use></svg>
+        </button>
+
+        <button type="button" class="ls-icon-btn" data-ls-palette aria-expanded="false" title="主题调色盘" aria-label="主题调色盘">
+          <svg class="ls-icon"><use href="#ls-i-palette"></use></svg>
+        </button>
+        <div class="ls-palette" data-ls-palette-panel hidden>
+          <div class="ls-palette-title">
+            <span>主题调色盘</span>
+            <button type="button" class="ls-link-btn" data-ls-accent-reset>恢复默认</button>
+          </div>
+          <p class="ls-palette-desc">主色会作用到按钮、链接、徽章与选中态；侧栏与顶栏在下方开关打开时同源染色。</p>
+          <div class="ls-palette-grid" data-ls-accent-presets></div>
+          <div class="ls-palette-custom">
+            <input type="color" data-ls-accent-picker value="#2563eb" aria-label="自定义主题色">
+            <input type="text" class="form-control" data-ls-accent-input value="#2563EB" aria-label="主题色色值" spellcheck="false">
+            <span class="ls-dim" style="font-size:11.5px">HEX</span>
+          </div>
+          <div class="ls-palette-switch">
+            <span class="ls-switch-text">
+              侧栏与顶栏跟随主题色
+              <small>关闭后回到简约白中性皮肤</small>
+            </span>
+            <label class="ls-switch"><input class="switch" type="checkbox" role="switch" data-ls-tint-switch checked aria-label="侧栏跟随主题色"></label>
+          </div>
+          <div class="ls-palette-foot">
+            <span>色值保存在当前浏览器本地</span>
+          </div>
+        </div>
+
+        <button type="button" class="ls-icon-btn" data-ls-fullscreen title="全屏" aria-label="全屏">
+          <svg class="ls-icon"><use href="#ls-i-fullscreen"></use></svg>
+        </button>
+
+        <button type="button" class="ls-icon-btn" data-bs-toggle="menu" aria-expanded="false" title="通知" aria-label="通知">
+          <svg class="ls-icon"><use href="#ls-i-bell"></use></svg>
+        </button>
+        <div class="menu" style="min-width: 268px">
+          <div class="menu-header">通知中心</div>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/components.html" data-title="组件总览">
+            组件文档已扩充到 86 个独立页面
+          </a>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/doc-rate.html" data-title="评分">
+            新增评分组件：键盘可操作、支持清空与小数只读
+          </a>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/doc-datepicker.html" data-title="日期与时间选择">
+            新增日期区间快捷项与时间选择面板
+          </a>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/doc-pay.html" data-title="支付方式图标">
+            新增 QQ / 微信 / 支付宝与加密货币图标
+          </a>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/doc-palette.html" data-title="主题调色盘">
+            调色盘现在可以给侧栏与顶栏染色
+          </a>
+          <div class="menu-divider"></div>
+          <a class="menu-item" href="pages/components.html" target="_top">查看全部组件</a>
+        </div>
+
+        <button type="button" class="ls-avatar-btn" data-bs-toggle="menu" aria-expanded="false">
+          <span class="ls-avatar">LS</span>
+          <span class="ls-avatar-name">管理员</span>
+          <svg class="ls-icon ls-icon-sm"><use href="#ls-i-chevronDown"></use></svg>
+        </button>
+        <div class="menu">
+          <div class="menu-header">admin@lunshine.dev</div>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/profile.html" data-title="个人中心">
+            <svg class="ls-icon"><use href="#ls-i-user"></use></svg>
+            个人中心
+          </a>
+          <a class="menu-item" href="#" data-ls-open-tab data-url="pages/form.html" data-title="节点配置">
+            <svg class="ls-icon"><use href="#ls-i-setting"></use></svg>
+            系统设置
+          </a>
+          <div class="menu-divider"></div>
+          <a class="menu-item" href="login.html">
+            <svg class="ls-icon"><use href="#ls-i-logout"></use></svg>
+            退出登录
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="ls-tabbar">
+      <div class="ls-tabs" role="tablist"></div>
+      <div class="ls-tabbar-tools">
+        <button type="button" class="ls-icon-btn" data-ls-refresh title="刷新当前页" aria-label="刷新">
+          <svg class="ls-icon ls-icon-sm"><use href="#ls-i-refresh"></use></svg>
+        </button>
+        <button type="button" class="ls-icon-btn" data-bs-toggle="menu" aria-expanded="false" title="标签操作" aria-label="标签操作">
+          <svg class="ls-icon ls-icon-sm"><use href="#ls-i-more"></use></svg>
+        </button>
+        <div class="menu">
+          <a class="menu-item" href="#" data-ls-refresh>刷新当前页</a>
+          <a class="menu-item" href="#" data-ls-close-others>关闭其他标签</a>
+          <a class="menu-item" href="#" data-ls-close-all>关闭全部标签</a>
+        </div>
+      </div>
+    </div>
+
+    <main class="ls-content"></main>
+  </div>
+
+  <div class="ls-mask"></div>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="assets/js/icons.js?v=1.0.0"></script>
+<script src="assets/js/lunshine.js?v=1.0.0"></script>
+</body>
+</html>

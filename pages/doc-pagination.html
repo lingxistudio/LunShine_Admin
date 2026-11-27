@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>分页 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="pagination">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-pagination">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">分页</h2>
+        <p class="ls-doc-desc">分页用 v6 原生 ul.pagination，条目 .page-item，链接 .page-link，当前页加 .active，禁用加 .disabled。</p>
+      </div>
+      <span class="ls-doc-tag">.pagination</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">基础</span>
+        <ul class="pagination" style="margin:0">
+          <li class="page-item disabled"><span class="page-link">上一页</span></li>
+          <li class="page-item active"><span class="page-link">1</span></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">2</a></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">3</a></li>
+          <li class="page-item"><span class="page-link">…</span></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">12</a></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">下一页</a></li>
+        </ul>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">小号</span>
+        <ul class="pagination" style="margin:0">
+          <li class="page-item active"><span class="page-link">1</span></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">2</a></li>
+          <li class="page-item"><a class="page-link" href="#doc-pagination">3</a></li>
+        </ul>
+        <span class="ls-text-dim">共 128 条，每页 10 条</span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.pagination</code> 容器（<code>ul</code>）</li>
+      <li><code>.page-item</code> 条目，当前页加 <code>.active</code>，禁用加 <code>.disabled</code></li>
+      <li><code>.page-link</code> 可点击区域，当前页用 <code>span</code> 而非 <code>a</code></li>
+      <li>总数与每页条数用弱化文本放在分页右侧</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;ul class="pagination"&gt;
+  &lt;li class="page-item disabled"&gt;&lt;span class="page-link"&gt;上一页&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="page-item active"&gt;&lt;span class="page-link"&gt;1&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=2"&gt;2&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>分页把长列表切成可控的块。除了页码，还要让用户知道总量和当前位置，否则翻页会失去方位感。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用分页：数据量超过 20 条、需要精确定位到某一页。</li>
+        <li>用「加载更多」：信息流式浏览，不需要回跳。</li>
+        <li>不用：数据量只有一页却仍显示分页组件。</li>
+        <li>不用：页码超过 7 个还全部列出，中间用省略号折叠。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>pagination</code></td><td>容器</td><td>—</td><td>是</td><td>横向排布，可换行</td></tr>
+            <tr><td><code>page-item</code></td><td>条目</td><td>—</td><td>是</td><td>当前页用 <code>active</code></td></tr>
+            <tr><td><code>page-link</code></td><td>链接</td><td>—</td><td>是</td><td>可点击区域，触屏 ≥44px</td></tr>
+            <tr><td><code>disabled</code></td><td>禁用</td><td>—</td><td>否</td><td>首页时禁用「上一页」</td></tr>
+            <tr><td><code>aria-current="page"</code></td><td>无障碍</td><td>—</td><td>建议</td><td>标在当前页上</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>页码在窄屏换行，不横向溢出。</li>
+        <li>窄屏可只保留上一页 / 当前页 / 下一页三段式。</li>
+        <li>触屏下 page-link 命中区由 32px 抬到 44px。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>外层加 <code>nav aria-label="分页"</code>。</li>
+        <li>当前页加 <code>aria-current="page"</code>，并且不是链接。</li>
+        <li>「上一页 / 下一页」用文字，不要只用箭头。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>点当前页会怎样？</summary>
+        <div class="ls-collapse-body">不应该有反应。当前页用 <code>span</code> 而不是链接，避免重复加载同一页数据。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

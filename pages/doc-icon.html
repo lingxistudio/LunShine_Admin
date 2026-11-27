@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>图标 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="icon">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-icon">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">图标</h2>
+        <p class="ls-doc-desc">图标是内联 SVG symbol 集合，用法 <svg class="ls-icon"><use href="#ls-i-search"></use></svg>。内置 38 个品牌 / 支付 / 加密货币图标与 257 个线性图标，按 11 个功能分类展示，支持按名称搜索与分类筛选。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-icon</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row" style="align-items:flex-start">
+        <span class="ls-demo-label">全部图标</span>
+        <div class="ls-icon-library" data-ls-icon-grid style="flex:1"></div>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-icon</code> 图标尺寸 1.15em，描边取 <code>currentColor</code></li>
+      <li><code>.ls-icon-sm</code> 缩到 1em，用于按钮内</li>
+      <li><code>.ls-icon-brand</code> 品牌图标（填充风格），配 <code>.ls-icon</code> 使用</li>
+      <li>引用方式 <code>#ls-i-{名字}</code>，名字见上方网格</li>
+      <li>图标库定义在 <code>assets/js/icons.js</code> 的 <code>LS_ICONS</code>、<code>LS_BRAND_ICONS</code> 与 <code>LS_ICON_GROUPS</code>（11 个分类）</li>
+      <li>上方网格支持搜索与分类筛选，单击图标即复制引用代码</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;svg class="ls-icon"&gt;&lt;use href="#ls-i-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+
+/* 品牌图标 */
+&lt;svg class="ls-icon ls-icon-brand"&gt;&lt;use href="#ls-i-wechat"&gt;&lt;/use&gt;&lt;/svg&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>图标全部是 24×24 的线性 SVG，用 sprite 一次性注入，颜色继承文字颜色，所以换主题色、切明暗都不需要额外处理。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用图标：配合文字做视觉锚点，或纯图标按钮（必须带 <code>aria-label</code>）。</li>
+        <li>用品牌图标：支付渠道、加密货币这类有官方标识的图形。</li>
+        <li>不用：用图标单独表达含义而没有任何文字，用户不一定认识。</li>
+        <li>不用：引入第二套图标库，风格会打架。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-icon</code></td><td>基础图标</td><td>1.15em</td><td>是</td><td>描边 1.75px，圆头圆角</td></tr>
+            <tr><td><code>ls-icon-sm</code></td><td>小图标</td><td>1em</td><td>否</td><td>按钮、徽章内使用</td></tr>
+            <tr><td><code>ls-icon-brand</code></td><td>品牌图标</td><td>—</td><td>否</td><td>填充图形，<code>stroke:none</code></td></tr>
+            <tr><td><code>#ls-i-{name}</code></td><td>引用名</td><td>—</td><td>是</td><td>与 icons.js 的 key 一一对应</td></tr>
+            <tr><td><code>ls-icon-grid</code></td><td>网格容器</td><td>auto-fill</td><td>否</td><td>文档页展示用，窄屏自动降列</td></tr>
+            <tr><td><code>ls-icon-library</code></td><td>分组容器</td><td>block</td><td>否</td><td>图标页里可放多组 <code>ls-icon-grid</code>，上组与下组间距 18px</td></tr>
+            <tr><td><code>ls-icon-group-title</code></td><td>分组标题</td><td>—</td><td>否</td><td>由 <code>docs.js</code> 渲染，标题后自动带数量</td></tr>
+            <tr><td><code>ls-icon-filters</code></td><td>分类筛选行</td><td>—</td><td>否</td><td>由 <code>LS_ICON_GROUPS</code> 生成，每个分类一个 <code>ls-icon-chip</code></td></tr>
+            <tr><td><code>ls-icon-search</code></td><td>搜索框</td><td>—</td><td>否</td><td>按图标名过滤，忽略大小写</td></tr>
+            <tr><td><code>ls-icon-hint</code></td><td>提示行</td><td>—</td><td>否</td><td>说明「单击复制」的交互</td></tr>
+            <tr><td><code>ls-icon-empty</code></td><td>空结果</td><td>—</td><td>否</td><td>搜索无匹配时显示</td></tr>
+            <tr><td><code>LS_ICON_GROUPS</code></td><td>分组数据</td><td>11 组</td><td>否</td><td><code>{ title, names }[]</code>，决定文档页的分类与顺序</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>图标尺寸相对字号，字号变它跟着变，不需要单独写断点。</li>
+        <li>图标网格用 <code>auto-fill minmax(96px,1fr)</code>，手机 3 列、桌面 6 列以上。</li>
+        <li>纯图标按钮在触屏下的命中区由外层的 <code>btn-icon</code> 保证 ≥44px。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>装饰性图标加 <code>aria-hidden="true"</code>，避免读屏念出无意义内容。</li>
+        <li>纯图标按钮必须有 <code>aria-label</code>。</li>
+        <li>图标与文字之间保持 6～8px 间距，不要贴在一起。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>图标不显示只看到一个框？</summary>
+        <div class="ls-collapse-body">检查 <code>assets/js/icons.js</code> 是否在页面里、名字是否拼错；symbol 由脚本注入，脚本没跑就没有 <code>#ls-i-*</code> 可引用。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>怎么加新图标？</summary>
+        <div class="ls-collapse-body">在 <code>LS_ICONS</code> 里加一条 24×24 的路径，保持描边风格、不加 <code>fill</code>，然后引用 <code>#ls-i-新名字</code>。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

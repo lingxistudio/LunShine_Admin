@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>面包屑 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="breadcrumb">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-breadcrumb">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">面包屑</h2>
+        <p class="ls-doc-desc">路径导航用 .ls-crumb，最后一级加 .current，层级之间用 chevron 图标分隔。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-crumb</span>
+    </header>
+    <div class="ls-doc-preview">
+      <nav aria-label="面包屑">
+        <ol class="ls-crumb">
+          <li><a href="components.html">组件文档</a></li>
+          <li><svg class="ls-icon"><use href="#ls-i-chevronRight"></use></svg></li>
+          <li><a href="doc-steps.html">导航</a></li>
+          <li><svg class="ls-icon"><use href="#ls-i-chevronRight"></use></svg></li>
+          <li class="current">面包屑</li>
+        </ol>
+      </nav>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-crumb</code> 容器，<code>ol/li</code> 结构</li>
+      <li><code>.current</code> 当前页，不可点击</li>
+      <li>分隔用 <code>#ls-i-chevronRight</code>，也可以换成斜杠</li>
+      <li>外层 <code>nav</code> 必须带 <code>aria-label</code></li>
+    </ul>
+    <pre class="ls-doc-code">&lt;nav aria-label="面包屑"&gt;
+  &lt;ol class="ls-crumb"&gt;
+    &lt;li&gt;&lt;a href="components.html"&gt;组件文档&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;svg class="ls-icon"&gt;&lt;use href="#ls-i-chevronRight"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/li&gt;
+    &lt;li class="current"&gt;按钮&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>面包屑说明当前页面在层级里的位置，并提供向上回退的入口。层级超过 4 级时中间层可以折叠成「…」。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用面包屑：层级 ≥ 3 的页面，特别是从列表进详情后需要回退的场景。</li>
+        <li>不用：单层页面或主框架顶栏已经有面包屑时，内容页里不要再来一条。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-crumb</code></td><td>容器</td><td>—</td><td>是</td><td>可换行，不横向滚动</td></tr>
+            <tr><td><code>current</code></td><td>当前项</td><td>—</td><td>是</td><td>加粗深色，不带链接</td></tr>
+            <tr><td><code>aria-label</code></td><td>可访问名</td><td>面包屑</td><td>是</td><td>写在 <code>nav</code> 上</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>层级多时整体换行，不出现横向滚动。</li>
+        <li>窄屏可只保留上一级与当前级，其余收进「…」。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li><code>nav</code> + <code>aria-label="面包屑"</code> 让读屏能定位。</li>
+        <li>当前页不要做成链接，避免用户点击「跳到自己」。</li>
+        <li>分隔符是装饰，用图标时加 <code>aria-hidden</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>和顶栏的面包屑重复吗？</summary>
+        <div class="ls-collapse-body">主框架顶栏已经有面包屑，内容页里通常不再放。本页为了演示组件本身才展示一条。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>文字排版 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="typography">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-typography">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">文字排版</h2>
+        <p class="ls-doc-desc">标题用 .ls-title / .ls-subtitle，正文用原生 p 与 .ls-text-dim 弱化，数字用等宽 .ls-num 对齐。字号统一走 v6 的 fs-* 工具类，不要写死 px。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-title</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">标题层级</span>
+        <h3 class="ls-title">一级标题 20px</h3>
+        <h4 class="ls-subtitle">二级标题 15px</h4>
+        <span class="ls-text-dim">辅助文字 12.5px</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">正文</span>
+        <p class="ls-demo-para">节点上线后按分钟级采样写入时序库，逾期 7 天的明细自动归档，列表页只展示聚合结果。</p>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">数字 / 链接</span>
+        <span class="ls-num">1,284,903</span>
+        <a href="#doc-typography">查看完整规范</a>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-title</code> 区块标题，20px / 600</li>
+      <li><code>.ls-subtitle</code> 次级标题，15px / 600</li>
+      <li><code>.ls-text-dim</code> 弱化文字，取 <code>--ls-text-dim</code></li>
+      <li><code>.ls-num</code> 表格与统计数字，等宽对齐</li>
+      <li><code>.ls-demo-para</code> 示例段落的行高与最大宽度</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;h3 class="ls-title"&gt;一级标题&lt;/h3&gt;
+&lt;h4 class="ls-subtitle"&gt;二级标题&lt;/h4&gt;
+&lt;p class="ls-demo-para"&gt;正文段落……&lt;/p&gt;
+&lt;span class="ls-text-dim"&gt;辅助文字&lt;/span&gt;
+&lt;span class="ls-num"&gt;1,284,903&lt;/span&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>排版只做三件事：区分层级、限制行长、对齐数字。层级靠标题类，行长靠段落容器的最大宽度，数字靠等宽字体，三者都不参与主题色计算。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用 <code>.ls-title</code>：卡片与区块的标题，一屏内同级标题不超过 6 个。</li>
+        <li>用 <code>.ls-subtitle</code>：标题下的补充说明或分组标题。</li>
+        <li>用 <code>.ls-num</code>：表格数值、统计数字、金额，保证纵向小数点对齐。</li>
+        <li>不用：把正文整段设成标题，层级会失效；需要强调用 <code>&lt;strong&gt;</code>。</li>
+        <li>不用：内联 <code>style="font-size:…"</code>，字号走 v6 的 <code>fs-1</code>～<code>fs-6</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-title</code></td><td>标题</td><td>20px / 600</td><td>否</td><td>颜色取 <code>--ls-text</code>，深浅主题自动切换</td></tr>
+            <tr><td><code>ls-subtitle</code></td><td>次级标题</td><td>15px / 600</td><td>否</td><td>与 <code>ls-title</code> 间隔 8px 以上</td></tr>
+            <tr><td><code>ls-text-dim</code></td><td>弱化文字</td><td>12.5px</td><td>否</td><td>对比度 4.6:1，只用于非关键信息</td></tr>
+            <tr><td><code>ls-num</code></td><td>数字</td><td>等宽</td><td>否</td><td>配合 <code>font-variant-numeric: tabular-nums</code></td></tr>
+            <tr><td><code>fs-*</code></td><td>字号工具类</td><td>1rem</td><td>否</td><td>v6 内置，改字号优先用它</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li><code>&lt;576px</code>：示例段落左右留白收到 12px，行长自然变窄。</li>
+        <li>长英文串与 URL 走 <code>overflow-wrap: anywhere</code>，不出横向滚动。</li>
+        <li>标题不做省略号，长标题换行显示，保证语义完整。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>标题层级要连续（h2 → h3），不要为了字号跳级。</li>
+        <li>弱化文字仍要满足 4.5:1 对比度，重要信息不要用它。</li>
+        <li>不要用颜色单独表达状态，配合文字或图标。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>字号跟主题色一起变了吗？</summary>
+        <div class="ls-collapse-body">没有。字号与颜色是两套变量，调色盘只改品牌色，正文与标题颜色始终取 <code>--ls-text</code>。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>表格里的数字为什么没对齐？</summary>
+        <div class="ls-collapse-body">漏了 <code>.ls-num</code>。数字不加等宽，位宽不同的行会错开。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

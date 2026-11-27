@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>登录 · 极简下划线 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-auth-page">
+
+<div class="ls-auth-tools">
+  <button type="button" class="ls-icon-btn" data-ls-theme-toggle title="切换主题" aria-label="切换主题">
+    <svg class="ls-icon"><use href="#ls-i-moon"></use></svg>
+  </button>
+  <a class="ls-icon-btn" href="login-styles.html" title="切换登录样式" aria-label="切换登录样式">
+    <svg class="ls-icon"><use href="#ls-i-grid"></use></svg>
+  </a>
+</div>
+
+<main class="ls-auth ls-auth--minimal">
+  <div class="ls-auth-card">
+    <div class="ls-auth-head">
+      <span class="ls-brand-logo">LS</span>
+      <h1 class="ls-auth-title">登录</h1>
+      <p class="ls-auth-sub">LunShine_Admin · 轻量后台管理模板</p>
+    </div>
+
+    <form onsubmit="return false">
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-user"></use></svg>
+        <label class="ls-visually-hidden" for="min-user">账号</label>
+        <input id="min-user" value="admin@lunshine.dev" placeholder="账号 / 邮箱" autocomplete="username">
+      </div>
+
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-lock"></use></svg>
+        <label class="ls-visually-hidden" for="min-pass">密码</label>
+        <input id="min-pass" type="password" value="lunshine" placeholder="密码" autocomplete="current-password">
+        <button type="button" class="ls-auth-peek" data-ls-peek="min-pass" aria-label="显示密码" aria-pressed="false">
+          <svg class="ls-icon"><use href="#ls-i-eye"></use></svg>
+        </button>
+      </div>
+
+      <div class="ls-auth-row" style="margin-top:6px">
+        <label class="ls-check"><input class="check" type="checkbox" checked> 记住我</label>
+        <a href="#">忘记密码？</a>
+      </div>
+
+      <button type="button" class="btn-solid theme-primary ls-auth-submit" onclick="location.href='../index.html'">登录</button>
+
+      <div class="ls-auth-divider">快捷登录</div>
+      <div class="ls-auth-social">
+        <a href="#" data-pay="wechat" data-ls-social="微信" title="微信登录" aria-label="微信登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-wechat"></use></svg>
+        </a>
+        <a href="#" data-pay="qq" data-ls-social="QQ" title="QQ 登录" aria-label="QQ 登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-qq"></use></svg>
+        </a>
+        <a href="#" data-pay="alipay" data-ls-social="支付宝" title="支付宝登录" aria-label="支付宝登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-alipay"></use></svg>
+        </a>
+      </div>
+    </form>
+
+    <p class="ls-auth-foot">
+      <a href="login-styles.html">切换其他登录样式</a><br>
+      LunShine_Admin V1.0.0 · MIT License<br>
+      厦门市集美区泠曦云网络科技有限责任公司
+    </p>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+</body>
+</html>

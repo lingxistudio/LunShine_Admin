@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>标注 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="callout">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-callout">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">标注</h2>
+        <p class="ls-doc-desc">标注是正文里的强调块，用左侧色条 + 低饱和底色区分信息、成功、警告、危险四种语气，比提示条更轻、更适合嵌在文档中。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-callout</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-callout info mb-3">
+        <strong>说明</strong>
+        <p>这是单行标注，用于补充上下文，不打断阅读节奏。</p>
+      </div>
+      <div class="ls-callout success mb-3">
+        <strong>已完成</strong>
+        <p>配置已同步到 3 个节点，可在节点列表核对。</p>
+      </div>
+      <div class="ls-callout warning mb-3">
+        <strong>注意</strong>
+        <p>销毁实例不可恢复，操作前请确认快照已保留。</p>
+      </div>
+      <div class="ls-callout danger mb-0">
+        <strong>风险</strong>
+        <p>该操作会立即中断在线流量。</p>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-callout</code> 基础容器，配 <code>info / success / warning / danger</code></li>
+      <li>内部第一行用 <code>&lt;strong&gt;</code> 作标题，其后 <code>&lt;p&gt;</code> 为正文</li>
+      <li>颜色取自主题语义变量，随主色与明暗自动变化</li>
+      <li>与提示条（<code>.ls-alert</code>）的区别：标注是文档内的惯性说明，提示条是页面级反馈</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="ls-callout warning"&gt;
+  &lt;strong&gt;注意&lt;/strong&gt;
+  &lt;p&gt;销毁实例不可恢复，操作前请确认快照已保留。&lt;/p&gt;
+&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>标注用于正文中的补充说明、前提条件、风险提示。它比提示条安静：没有关闭按钮、没有图标，靠左侧色条与低饱和底表达语气，适合连续阅读的文档与设置页。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用标注：文档段落之间、设置项的补充说明、风险提示。</li>
+        <li>用提示条：页面级操作反馈，需要用户注意并可能关闭。</li>
+        <li>不用标注：每条段落都加标注，会让强调失效。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.ls-callout</code></td><td>标注容器</td><td>左侧 3px 色条</td><td>是</td><td>必须配语气类</td></tr>
+            <tr><td><code>.info</code></td><td>信息语气</td><td>--bs-info-*</td><td>否</td><td>默认语气</td></tr>
+            <tr><td><code>.success</code></td><td>成功语气</td><td>--bs-success-*</td><td>否</td><td>—</td></tr>
+            <tr><td><code>.warning</code></td><td>警告语气</td><td>--bs-warning-*</td><td>否</td><td>—</td></tr>
+            <tr><td><code>.danger</code></td><td>危险语气</td><td>--bs-danger-*</td><td>否</td><td>破坏性操作前</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>标注内边距随容器缩放，375px 下仍保留 12px 左侧色条间距。</li>
+        <li>标注里的表格或代码块会横向滚动，自身不应再设置固定宽度。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>语气必须同时有文字（标题写「注意」「风险」），不能只靠左侧色条。</li>
+        <li>标注不产生地标语义，重要提示仍需放进正文流里。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>能加图标吗？</summary>
+        <div class="ls-collapse-body">可以，在 <code>&lt;strong&gt;</code> 前放 <code>&lt;svg class="ls-icon"&gt;</code>，语气仍以文字为准。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

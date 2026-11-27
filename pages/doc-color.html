@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>色彩 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="color">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-color">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">色彩</h2>
+        <p class="ls-doc-desc">品牌色只有 --ls-brand 一个来源，其余全部由它派生。下面的色板读取的是当前主题色，换色后颜色与色值会一起变。</p>
+      </div>
+      <span class="ls-doc-tag">--ls-brand</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-color-grid" data-ls-color-grid>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-brand)"></div><div class="meta"><b>brand</b><span>--ls-brand</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-brand-hover)"></div><div class="meta"><b>hover</b><span>--ls-brand-hover</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-brand-deep)"></div><div class="meta"><b>deep</b><span>--ls-brand-deep</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-brand-weak)"></div><div class="meta"><b>weak</b><span>--ls-brand-weak</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-success, #10b981)"></div><div class="meta"><b>success</b><span>#10b981</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-warning, #eab308)"></div><div class="meta"><b>warning</b><span>#eab308</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-danger, #ef4444)"></div><div class="meta"><b>danger</b><span>#ef4444</span></div></div>
+        <div class="ls-color-chip"><div class="bar" style="background: var(--ls-page-bg)"></div><div class="meta"><b>page</b><span>--ls-page-bg</span></div></div>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">当前主色</span>
+        <strong data-ls-accent-value>#2563EB</strong>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>--ls-brand</code> 主色，唯一定义点（<code>:root</code> 与暗色各一份）</li>
+      <li><code>--ls-brand-hover</code> / <code>--ls-brand-deep</code> 悬浮与加深</li>
+      <li><code>--ls-brand-weak</code> 浅底，用于选中态与浅色标签</li>
+      <li><code>--ls-brand-ring</code> 焦点环</li>
+      <li><code>--ls-sidebar-*</code> / <code>--ls-nav-*</code> 侧栏与导航，染色开关打开时同源派生</li>
+      <li><code>.ls-color-grid</code> / <code>.ls-color-chip</code> 色板布局</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="ls-color-chip"&gt;
+  &lt;div class="bar" style="background: var(--ls-brand)"&gt;&lt;/div&gt;
+  &lt;div class="meta"&gt;&lt;b&gt;brand&lt;/b&gt;&lt;span&gt;--ls-brand&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>所有可换色的地方都读 CSS 变量，不写死色值。主色由 <code>LS.setAccent()</code> 在运行时写入 <code>#ls-accent-style</code>，一次派生 15 个变量，浅色与深色各一套。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>写新组件：颜色只允许取 <code>--ls-brand-*</code> 与语义色，禁止 <code>#5b5bd6</code> 这类硬编码。</li>
+        <li>要一块弱底色：用 <code>--ls-brand-weak</code>，它在暗色下会自动换成低饱和底。</li>
+        <li>要边框：用 <code>--ls-border</code>，不要用灰色十六进制。</li>
+        <li>不用：在行内样式里拼 <code>rgba()</code>，暗色主题下会失效。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--ls-brand</code></td><td>主色</td><td>#2563eb</td><td>是</td><td>调色盘改的就是它</td></tr>
+            <tr><td><code>--ls-brand-weak</code></td><td>浅底</td><td>派生</td><td>否</td><td>暗色下按 16% 混色生成</td></tr>
+            <tr><td><code>--ls-border</code></td><td>边框</td><td>#e9ebf1</td><td>否</td><td>染色开启时随主色微染</td></tr>
+            <tr><td><code>--ls-page-bg</code></td><td>画布</td><td>#f6f7f9</td><td>否</td><td>卡片底色固定为 <code>--ls-card-bg</code></td></tr>
+            <tr><td><code>--ls-nav-active-bar</code></td><td>侧栏选中条</td><td>派生</td><td>否</td><td>染色关闭时是中性灰</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>色板用 <code>auto-fill</code> 栅格，窄屏自动降到 2 列，色块不压缩。</li>
+        <li>色值文字用等宽字体，换行时不会把标签撑破。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>语义色不要作为唯一信息载体，状态同时要有文字。</li>
+        <li>浅底浅字组合必须实测对比度，<code>--ls-brand-weak</code> 上只放 <code>--ls-brand-deep</code>。</li>
+        <li>焦点环不要去掉，至少保留 <code>--ls-brand-ring</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>为什么色板里的颜色会变？</summary>
+        <div class="ls-collapse-body">色块读的是 CSS 变量，不是固定色值。换主色时变量被重写，色板跟着变。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>想固定某个颜色不跟主题走怎么办？</summary>
+        <div class="ls-collapse-body">写死十六进制，并确认它在明暗两套主题下都可读；品牌色（如微信绿）就属于这一类。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

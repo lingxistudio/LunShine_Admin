@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>登录 · 登录注册切换 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-auth-page">
+
+<div class="ls-auth-tools">
+  <button type="button" class="ls-icon-btn" data-ls-theme-toggle title="切换主题" aria-label="切换主题">
+    <svg class="ls-icon"><use href="#ls-i-moon"></use></svg>
+  </button>
+  <a class="ls-icon-btn" href="login-styles.html" title="切换登录样式" aria-label="切换登录样式">
+    <svg class="ls-icon"><use href="#ls-i-grid"></use></svg>
+  </a>
+</div>
+
+<main class="ls-auth">
+  <div class="ls-auth-card">
+    <div class="ls-auth-head">
+      <span class="ls-brand-logo">LS</span>
+      <h1 class="ls-auth-title">LunShine_Admin</h1>
+      <p class="ls-auth-sub">登录已有账号，或注册一个新的管理员</p>
+    </div>
+
+    <div class="ls-auth-tabs" role="tablist" aria-label="登录或注册">
+      <button type="button" role="tab" class="ls-auth-tab" id="tab-login"
+              data-ls-auth-tab aria-controls="pane-login" aria-selected="true">登录</button>
+      <button type="button" role="tab" class="ls-auth-tab" id="tab-register"
+              data-ls-auth-tab aria-controls="pane-register" aria-selected="false">注册</button>
+    </div>
+
+    <form id="pane-login" class="ls-auth-pane" role="tabpanel" aria-labelledby="tab-login" onsubmit="return false">
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-mail"></use></svg>
+        <label class="ls-visually-hidden" for="tab-user">邮箱账号</label>
+        <input id="tab-user" type="email" value="admin@lunshine.dev" placeholder="邮箱账号" autocomplete="username">
+      </div>
+
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-lock"></use></svg>
+        <label class="ls-visually-hidden" for="tab-pass">登录密码</label>
+        <input id="tab-pass" type="password" value="lunshine" placeholder="登录密码" autocomplete="current-password">
+        <button type="button" class="ls-auth-peek" data-ls-peek="tab-pass" aria-label="显示密码" aria-pressed="false">
+          <svg class="ls-icon"><use href="#ls-i-eye"></use></svg>
+        </button>
+      </div>
+
+      <div class="ls-auth-row">
+        <label class="ls-check"><input class="check" type="checkbox" checked> 记住登录状态</label>
+        <a href="#">忘记密码？</a>
+      </div>
+
+      <button type="button" class="btn-solid theme-primary ls-auth-submit" onclick="location.href='../index.html'">登录</button>
+
+      <div class="ls-auth-divider">其他登录方式</div>
+      <div class="ls-auth-social">
+        <a href="#" data-pay="wechat" data-ls-social="微信" title="微信登录" aria-label="微信登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-wechat"></use></svg>
+        </a>
+        <a href="#" data-pay="qq" data-ls-social="QQ" title="QQ 登录" aria-label="QQ 登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-qq"></use></svg>
+        </a>
+        <a href="#" data-pay="alipay" data-ls-social="支付宝" title="支付宝登录" aria-label="支付宝登录">
+          <svg class="ls-icon ls-icon-brand"><use href="#ls-i-alipay"></use></svg>
+        </a>
+      </div>
+    </form>
+
+    <form id="pane-register" class="ls-auth-pane" role="tabpanel" aria-labelledby="tab-register" onsubmit="return false" hidden>
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-user"></use></svg>
+        <label class="ls-visually-hidden" for="reg-user">管理员账号</label>
+        <input id="reg-user" placeholder="管理员账号" autocomplete="username">
+      </div>
+
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-mail"></use></svg>
+        <label class="ls-visually-hidden" for="reg-mail">邮箱</label>
+        <input id="reg-mail" type="email" placeholder="邮箱" autocomplete="email">
+      </div>
+
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-lock"></use></svg>
+        <label class="ls-visually-hidden" for="reg-pass">设置密码</label>
+        <input id="reg-pass" type="password" placeholder="设置密码" autocomplete="new-password">
+        <button type="button" class="ls-auth-peek" data-ls-peek="reg-pass" aria-label="显示密码" aria-pressed="false">
+          <svg class="ls-icon"><use href="#ls-i-eye"></use></svg>
+        </button>
+      </div>
+
+      <div class="ls-auth-field">
+        <svg class="ls-icon"><use href="#ls-i-key"></use></svg>
+        <label class="ls-visually-hidden" for="reg-pass2">确认密码</label>
+        <input id="reg-pass2" type="password" placeholder="确认密码" autocomplete="new-password">
+      </div>
+
+      <p class="ls-auth-hint">密码 8 位以上，需同时包含字母与数字。注册后由超级管理员分配菜单权限。</p>
+
+      <div class="ls-auth-row" style="justify-content:flex-start">
+        <label class="ls-check"><input class="check" type="checkbox" checked> 我已阅读并同意服务条款</label>
+      </div>
+
+      <button type="button" class="btn-solid theme-primary ls-auth-submit" onclick="location.href='../index.html'">创建账号</button>
+    </form>
+
+    <p class="ls-auth-foot">
+      <a href="login-styles.html">切换其他登录样式</a><br>
+      LunShine_Admin V1.0.0 · MIT License<br>
+      厦门市集美区泠曦云网络科技有限责任公司
+    </p>
+  </div>
+</main>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+</body>
+</html>

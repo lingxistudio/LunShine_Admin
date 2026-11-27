@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>个人中心 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page">
+
+<div class="ls-page">
+  <div class="ls-page-head">
+    <div>
+      <h3 class="ls-page-title">个人中心</h3>
+      <p class="ls-page-desc">账号信息、登录安全与通知偏好。</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 lg:col-4">
+      <div class="ls-card ls-card-pad" style="text-align:center">
+        <span class="ls-avatar-fluid lg" style="margin:6px auto 10px">LS</span>
+        <h4 class="ls-subtitle">管理员</h4>
+        <p class="ls-dim" style="margin:4px 0 12px">admin@lunshine.dev</p>
+        <div class="ls-row-gap" style="justify-content:center">
+          <span class="ls-tag">超级管理员</span>
+          <span class="ls-tag success">已验证</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 lg:col-8">
+      <div class="ls-card">
+        <div class="ls-card-head"><h4 class="ls-card-title">基本资料</h4></div>
+        <div class="ls-card-body">
+          <div class="row g-3">
+            <div class="col-12 md:col-6">
+              <label for="p-name">显示名</label>
+              <input id="p-name" class="form-control" value="管理员">
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="p-mail">邮箱</label>
+              <input id="p-mail" class="form-control" value="admin@lunshine.dev">
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="p-phone">手机号</label>
+              <input id="p-phone" class="form-control" value="138****8000">
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="p-tz">时区</label>
+              <select id="p-tz" class="form-control"><option>(UTC+08:00) 北京</option><option>(UTC+00:00) UTC</option></select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button type="button" class="btn-solid theme-primary btn-sm" data-ls-loading-demo="self" data-ls-loading-ms="1400" data-ls-loading-text="保存中">保存修改</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ls-card" style="margin-top:12px">
+        <div class="ls-card-head"><h4 class="ls-card-title">通知偏好</h4></div>
+        <div>
+          <div class="ls-switch-row">
+            <div><strong>告警邮件</strong><p class="ls-dim" style="margin:2px 0 0">严重级别告警发送到邮箱</p></div>
+            <label class="ls-switch"><input class="switch" type="checkbox" role="switch" checked aria-label="告警邮件"></label>
+          </div>
+          <div class="ls-switch-row">
+            <div><strong>每日汇总</strong><p class="ls-dim" style="margin:2px 0 0">每天 09:00 发送运行日报</p></div>
+            <label class="ls-switch"><input class="switch" type="checkbox" role="switch" aria-label="每日汇总"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

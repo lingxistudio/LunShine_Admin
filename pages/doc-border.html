@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>边框 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="border">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-border">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">边框</h2>
+        <p class="ls-doc-desc">边框工具类覆盖四边与单边、颜色（含 subtle / emphasis）、宽度与圆角，圆角取值 0–9 与 circle / pill。</p>
+      </div>
+      <span class="ls-doc-tag">.border-*</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-util-grid">
+        <div class="ls-util-swatch border">border</div>
+        <div class="ls-util-swatch border border-primary">border-primary</div>
+        <div class="ls-util-swatch border border-subtle-danger">subtle-danger</div>
+        <div class="ls-util-swatch border rounded-3">rounded-3</div>
+        <div class="ls-util-swatch border rounded-pill">rounded-pill</div>
+        <div class="ls-util-swatch border rounded-circle">circle</div>
+      </div>
+      <p class="ls-util-note">单边：border-top / border-start / border-x。</p>
+      <div class="border-start border-4 border-primary ps-3">左侧强调边</div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.border / border-0</code> 四边，<code>border-top / -end / -bottom / -start / -x / -y</code> 单边</li>
+      <li><code>.border-primary / subtle-* / emphasis</code> 边框色</li>
+      <li><code>.rounded-0…9 / rounded-circle / rounded-pill</code> 圆角</li>
+      <li><code>.border-opacity-10…100</code> 边框透明度</li>
+      <li>边框宽度用自定义 CSS，工具类只提供颜色与有无</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="border rounded-2 p-3"&gt;常规边框&lt;/div&gt;
+&lt;div class="border-start border-4 border-primary ps-3"&gt;左强调边&lt;/div&gt;
+&lt;div class="border rounded-pill px-3 py-1"&gt;胶囊&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>边框色取自主题变量，<code>border-subtle-*</code> 是低对比分隔色，<code>border-emphasis</code> 用于需要明确的边界。卡片与表格的边框由组件自己定义，业务侧只用工具类做局部修饰。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用边框类：分隔、聚焦态外框、强调块。</li>
+        <li>用 <code>border-subtle-*</code>：大面积表格与列表的分隔线。</li>
+        <li>不用边框：可以用底色或间距区分时，边框会让界面显得碎。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.border</code></td><td>四边边框</td><td>1px solid</td><td>否</td><td>颜色取 --bs-border-color</td></tr>
+            <tr><td><code>.border-start</code></td><td>只有起始边</td><td>—</td><td>否</td><td>可配 border-4 加粗</td></tr>
+            <tr><td><code>.border-subtle-primary</code></td><td>低对比边框</td><td>—</td><td>否</td><td>跟随主题色</td></tr>
+            <tr><td><code>.rounded-3</code></td><td>圆角三档</td><td>—</td><td>否</td><td>0–9，另有 circle / pill</td></tr>
+            <tr><td><code>.border-opacity-50</code></td><td>半透明边框</td><td>1</td><td>否</td><td>常与颜色类同用</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>边框类支持断点前缀，<code>border-0 md:border</code> 可去掉移动端多余线条。</li>
+        <li>移动端圆角不宜超过 <code>rounded-4</code>，配合小屏紧凑布局更协调。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>输入框的边框是可见性的一部分，聚焦时不能只改边框色，还要有焦点环。</li>
+        <li>边框对比度不足 3:1 时，不能作为唯一的控件边界表达。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>边框宽度怎么调？</summary>
+        <div class="ls-collapse-body">v6 没有 <code>border-1/2/3</code> 这类宽度工具类，宽度请用自定义 CSS 或 <code>border-4</code> 之外的变量覆盖。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

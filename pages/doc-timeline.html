@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>时间线 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="timeline">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-timeline">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">时间线</h2>
+        <p class="ls-doc-desc">操作记录与事件流用 .ls-timeline，每项 .ls-timeline-item，时间放左侧、内容放右侧。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-timeline</span>
+    </header>
+    <div class="ls-doc-preview">
+      <ul class="ls-timeline">
+        <li class="ls-timeline-item">
+          <span class="ls-timeline-time ls-num">09:24</span>
+          <div><strong>扩容完成</strong><p class="ls-dim" style="margin:2px 0 0">华东-1 集群新增 4 台节点，当前 128 台。</p></div>
+        </li>
+        <li class="ls-timeline-item">
+          <span class="ls-timeline-time ls-num">08:51</span>
+          <div><strong>配置下发</strong><p class="ls-dim" style="margin:2px 0 0">WAF 规则 v42 已同步到全部边缘节点。</p></div>
+        </li>
+        <li class="ls-timeline-item">
+          <span class="ls-timeline-time ls-num">08:12</span>
+          <div><strong>告警恢复</strong><p class="ls-dim" style="margin:2px 0 0">hk-node-01 连接数回落至阈值以下。</p></div>
+        </li>
+      </ul>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-timeline</code> 容器，左侧竖线与圆点由伪元素绘制</li>
+      <li><code>.ls-timeline-item</code> 单条记录</li>
+      <li><code>.ls-timeline-time</code> 时间戳，建议用 <code>.ls-num</code> 等宽</li>
+      <li>圆点颜色取主题色，不随语义变化</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;ul class="ls-timeline"&gt;
+  &lt;li class="ls-timeline-item"&gt;
+    &lt;span class="ls-timeline-time"&gt;09:24&lt;/span&gt;
+    &lt;div&gt;&lt;strong&gt;扩容完成&lt;/strong&gt;&lt;p&gt;新增 4 台节点&lt;/p&gt;&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>时间线展示按时间排列的事件流：谁在什么时候做了什么。它是只读的，不承担跳转与操作。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用时间线：操作日志、发布记录、工单流转。</li>
+        <li>用步骤条：可交互的多步流程，用户需要知道进度。</li>
+        <li>不用：事件有分支或并行，时间线只能表达单线。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-timeline</code></td><td>容器</td><td>—</td><td>是</td><td>左侧 1px 竖线 + 圆点</td></tr>
+            <tr><td><code>ls-timeline-item</code></td><td>条目</td><td>—</td><td>是</td><td>每条之间有 14px 间距</td></tr>
+            <tr><td><code>ls-timeline-time</code></td><td>时间</td><td>—</td><td>否</td><td>建议等宽字体，宽度固定</td></tr>
+            <tr><td>条目内容</td><td>标题 + 说明</td><td>—</td><td>是</td><td>标题用 <code>strong</code>，说明用弱化色</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>窄屏时间列缩到 44px，内容区自动换行。</li>
+        <li>长说明文字走 <code>overflow-wrap</code>，不出现横向滚动。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>用 <code>ul/li</code> 语义，读屏能报出条目数量。</li>
+        <li>时间用 <code>&lt;time datetime="…"&gt;</code> 更规范。</li>
+        <li>不要只用圆点颜色表示事件类型。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>时间线能排序吗？</summary>
+        <div class="ls-collapse-body">时间线默认按时间倒序追加，不做客户端排序；数据源返回什么顺序就渲染什么顺序。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

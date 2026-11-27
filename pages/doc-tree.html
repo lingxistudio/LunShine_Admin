@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>树形 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="tree">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-tree">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">树形</h2>
+        <p class="ls-doc-desc">层级数据用 .ls-tree 嵌套 ul，每级节点 .ls-tree-node，箭头 .ls-tree-toggle 控制展开。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-tree</span>
+    </header>
+    <div class="ls-doc-preview">
+      <ul class="ls-tree">
+        <li>
+          <div class="ls-tree-node open">
+            <span class="ls-tree-toggle" data-ls-tree-toggle><svg class="ls-icon"><use href="#ls-i-chevronRight"></use></svg></span>
+            <svg class="ls-icon ls-icon-sm"><use href="#ls-i-folderOpen"></use></svg>
+            华东集群
+          </div>
+          <ul class="ls-tree">
+            <li>
+              <div class="ls-tree-node">
+                <span class="ls-tree-toggle" data-ls-tree-toggle><svg class="ls-icon"><use href="#ls-i-chevronRight"></use></svg></span>
+                <svg class="ls-icon ls-icon-sm"><use href="#ls-i-server"></use></svg>
+                上海机房
+              </div>
+              <ul class="ls-tree" hidden>
+                <li><div class="ls-tree-node"><span class="ls-tree-leaf"></span>hk-node-01</div></li>
+                <li><div class="ls-tree-node selected"><span class="ls-tree-leaf"></span>hk-node-02</div></li>
+              </ul>
+            </li>
+            <li><div class="ls-tree-node"><span class="ls-tree-leaf"></span>杭州机房</div></li>
+          </ul>
+        </li>
+        <li><div class="ls-tree-node"><span class="ls-tree-leaf"></span>海外集群</div></li>
+      </ul>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-tree</code> 树容器，嵌套表示层级</li>
+      <li><code>.ls-tree-node</code> 节点行，选中加 <code>.selected</code></li>
+      <li><code>.ls-tree-toggle</code> 展开箭头，<code>data-ls-tree-toggle</code> 交给文档脚本</li>
+      <li><code>.ls-tree-leaf</code> 叶子节点占位，保持缩进对齐</li>
+      <li>子层 <code>ul</code> 用 <code>hidden</code> 控制展开态</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;ul class="ls-tree"&gt;
+  &lt;li&gt;
+    &lt;div class="ls-tree-node open"&gt;
+      &lt;span class="ls-tree-toggle" data-ls-tree-toggle&gt;▸&lt;/span&gt;华东集群
+    &lt;/div&gt;
+    &lt;ul class="ls-tree"&gt;…&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>树形用于层级结构：组织、目录、集群与节点。展开态存在节点自己的 class 上，不依赖框架状态，刷新后由数据源决定。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用树形：层级 ≥ 2 层、需要逐级展开的选择或浏览。</li>
+        <li>用折叠面板：扁平的分组内容。</li>
+        <li>不用：只有一层分组，直接分组标题 + 列表更直观。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-tree</code></td><td>容器</td><td>—</td><td>是</td><td>子层自动加缩进与虚线</td></tr>
+            <tr><td><code>ls-tree-node</code></td><td>节点</td><td>—</td><td>是</td><td><code>flex</code> 行，可点击</td></tr>
+            <tr><td><code>ls-tree-toggle</code></td><td>箭头</td><td>—</td><td>否</td><td>展开后旋转 90°</td></tr>
+            <tr><td><code>selected</code></td><td>选中态</td><td>—</td><td>否</td><td>品牌浅底 + 深字</td></tr>
+            <tr><td><code>hidden</code></td><td>收起</td><td>—</td><td>否</td><td>原生属性，子层 <code>display:none</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>节点文字超长时省略号截断，靠 <code>title</code> 补全。</li>
+        <li>触屏下节点高度由 <code>pointer:coarse</code> 规则抬到 44px 命中区。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>树容器建议加 <code>role="tree"</code>，节点加 <code>role="treeitem"</code> 与 <code>aria-expanded</code>。</li>
+        <li>箭头用 <code>button</code> 或加 <code>tabindex</code>，键盘可展开。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>展开后又自动收起了？</summary>
+        <div class="ls-collapse-body">同级手风琴只作用于侧栏菜单，树形节点互相独立；如果你在节点上加了 <code>data-ls-submenu</code>，会被当成菜单处理。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>浮动标签 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="floating">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-floating">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">浮动标签</h2>
+        <p class="ls-doc-desc">浮动标签把 label 放进输入框内部作为占位，聚焦或有值时上浮为小标签，保证任何时候都能看到字段含义。</p>
+      </div>
+      <span class="ls-doc-tag">.form-floating</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="form-floating mb-3" style="max-width:280px">
+        <input type="email" class="form-control" id="fl-email" placeholder="name@example.com">
+        <label for="fl-email">邮箱地址</label>
+      </div>
+      <div class="form-floating mb-3" style="max-width:280px">
+        <input type="text" class="form-control" id="fl-filled" value="hk-node-01">
+        <label for="fl-filled">节点名称</label>
+      </div>
+      <div class="form-floating" style="max-width:280px">
+        <select class="form-control" id="fl-region">
+          <option>华东-1（上海）</option>
+          <option>新加坡-2</option>
+        </select>
+        <label for="fl-region">所属区域</label>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.form-floating</code> 容器，内部必须「控件在前、label 在后」</li>
+      <li>label 浮动由 <code>:placeholder-shown</code> 与 <code>:focus</code> 驱动</li>
+      <li><code>placeholder</code> 必须存在（值可为空格），否则无法判断空态</li>
+      <li><code>.form-floating-always</code> 标签始终浮在顶部</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="form-floating"&gt;
+  &lt;input type="email" class="form-control" id="email" placeholder="name@example.com"&gt;
+  &lt;label for="email"&gt;邮箱地址&lt;/label&gt;
+&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>浮动标签解决「占位符当标签」的老问题：占位符一输入就消失，用户回头看不出这个框要填什么。浮动标签同时承担占位与标签两个角色，聚焦或有值时缩到框顶成为固定标签。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用浮动标签：表单字段不多、字段名较短（≤ 8 字）的表单。</li>
+        <li>不用浮动标签：字段名很长时缩放后读不清，改用普通 label 放在上方。</li>
+        <li>不用浮动标签：日期、密码这类有浏览器原生 UI 的输入框，浮动标签会与之重叠。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.form-floating</code></td><td>浮动标签容器</td><td>高度 3.75rem</td><td>是</td><td>控件在前、label 在后</td></tr>
+            <tr><td><code>label[for]</code></td><td>字段名称</td><td>—</td><td>是</td><td>必须真实关联控件</td></tr>
+            <tr><td><code>placeholder</code></td><td>占位文本</td><td>—</td><td>是</td><td>空值判断依赖它</td></tr>
+            <tr><td><code>.form-floating-always</code></td><td>标签常驻顶部</td><td>—</td><td>否</td><td>长表单更稳</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>浮动标签高度固定，窄屏下仍然可用，但字段名超过 8 字会被压缩，建议小屏改用普通 label。</li>
+        <li>iOS 聚焦时若字号小于 16px 会自动放大页面，浮动标签的输入框字号需保持 16px 以上。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>label 必须用 <code>for</code> 关联控件，不能用 <code>aria-label</code> 替代可见标签。</li>
+        <li>浮动动画期间标签仍是可访问名称，不要给它加 <code>aria-hidden</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>为什么标签一直浮着不落下来？</summary>
+        <div class="ls-collapse-body"><code>placeholder</code> 为空字符串时 <code>:placeholder-shown</code> 不成立，写成一个空格即可。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

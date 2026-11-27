@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>资源列表 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page">
+
+<div class="ls-page">
+  <div class="ls-page-head">
+    <div>
+      <h3 class="ls-page-title">资源列表</h3>
+      <p class="ls-page-desc">共 128 条，运行中 121 条。</p>
+    </div>
+    <div class="ls-page-actions">
+      <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-loading-demo="[data-res-table]" data-ls-loading-ms="1400" data-ls-loading-text="同步中">刷新</button>
+      <button type="button" class="btn-solid theme-primary btn-sm">新建</button>
+    </div>
+  </div>
+
+  <div class="ls-card" style="margin-bottom:12px">
+    <div class="ls-card-body">
+      <div class="row g-2">
+        <div class="col-12 md:col-4">
+          <input class="form-control" placeholder="搜索主机名或 IP" aria-label="搜索">
+        </div>
+        <div class="col-12 md:col-3">
+          <select class="form-control" aria-label="状态"><option>全部状态</option><option>运行中</option><option>维护中</option><option>已离线</option></select>
+        </div>
+        <div class="col-12 md:col-3">
+          <select class="form-control" aria-label="区域"><option>全部区域</option><option>华东-1</option><option>新加坡-2</option></select>
+        </div>
+        <div class="col-12 md:col-2">
+          <button type="button" class="btn-outline theme-secondary btn-sm" style="width:100%">筛选</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ls-card">
+    <div class="ls-table-wrap" data-res-table>
+      <table class="ls-table">
+        <thead>
+          <tr>
+            <th style="width:36px"><label class="ls-check"><input class="check" type="checkbox" aria-label="全选"></label></th>
+            <th>主机名</th><th>区域</th><th>内网 IP</th><th>负载</th><th>状态</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><label class="ls-check"><input class="check" type="checkbox" aria-label="选择 hk-node-01"></label></td>
+            <td class="ls-mono">hk-node-01</td><td>香港</td><td class="ls-mono">10.0.0.12</td><td class="ls-num">0.42</td>
+            <td><span class="ls-badge success"><span class="ls-dot"></span>运行中</span></td>
+            <td><button type="button" class="btn-text theme-primary btn-sm">详情</button><button type="button" class="btn-text theme-danger btn-sm">销毁</button></td>
+          </tr>
+          <tr>
+            <td><label class="ls-check"><input class="check" type="checkbox" aria-label="选择 ty-node-03"></label></td>
+            <td class="ls-mono">ty-node-03</td><td>东京</td><td class="ls-mono">10.0.3.8</td><td class="ls-num">1.86</td>
+            <td><span class="ls-badge warning"><span class="ls-dot"></span>维护中</span></td>
+            <td><button type="button" class="btn-text theme-primary btn-sm">详情</button><button type="button" class="btn-text theme-danger btn-sm">销毁</button></td>
+          </tr>
+          <tr>
+            <td><label class="ls-check"><input class="check" type="checkbox" aria-label="选择 sg-node-02"></label></td>
+            <td class="ls-mono">sg-node-02</td><td>新加坡</td><td class="ls-mono">10.0.2.31</td><td class="ls-num">0.91</td>
+            <td><span class="ls-badge success"><span class="ls-dot"></span>运行中</span></td>
+            <td><button type="button" class="btn-text theme-primary btn-sm">详情</button><button type="button" class="btn-text theme-danger btn-sm">销毁</button></td>
+          </tr>
+          <tr>
+            <td><label class="ls-check"><input class="check" type="checkbox" aria-label="选择 fra-node-01"></label></td>
+            <td class="ls-mono">fra-node-01</td><td>法兰克福</td><td class="ls-mono">10.0.4.55</td><td class="ls-num">2.14</td>
+            <td><span class="ls-badge danger"><span class="ls-dot"></span>已离线</span></td>
+            <td><button type="button" class="btn-text theme-primary btn-sm">详情</button><button type="button" class="btn-text theme-danger btn-sm">销毁</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ls-card-body" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between">
+      <span class="ls-dim">已选 0 项</span>
+      <ul class="pagination" style="margin:0">
+        <li class="page-item disabled"><span class="page-link">上一页</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><a class="page-link" href="table.html">2</a></li>
+        <li class="page-item"><a class="page-link" href="table.html">3</a></li>
+        <li class="page-item"><a class="page-link" href="table.html">下一页</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

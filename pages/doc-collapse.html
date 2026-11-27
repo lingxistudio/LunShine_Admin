@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>折叠面板 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="collapse">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-collapse">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">折叠面板</h2>
+        <p class="ls-doc-desc">收起次要信息用原生 details + summary，配 .ls-collapse 样式；需要手风琴时给容器加 name 属性。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-collapse</span>
+    </header>
+    <div class="ls-doc-preview">
+      <details class="ls-collapse" open>
+        <summary>高级参数（默认展开）</summary>
+        <div class="ls-collapse-body">
+          <p style="margin:0 0 8px">连接超时 3 秒，重试 2 次，失败后进入熔断。</p>
+          <span class="ls-tag muted">只读</span>
+        </div>
+      </details>
+      <details class="ls-collapse">
+        <summary>日志采样（点击展开）</summary>
+        <div class="ls-collapse-body">采样率 10%，单条日志上限 8KB，超出部分截断并标记。</div>
+      </details>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-collapse</code> 用 <code>details</code> 元素，原生展开收起</li>
+      <li><code>summary</code> 标题行，自带键盘可达</li>
+      <li><code>.ls-collapse-body</code> 内容区</li>
+      <li><code>open</code> 属性控制默认展开</li>
+      <li>同一组互斥时给多个 <code>details</code> 相同的 <code>name</code></li>
+    </ul>
+    <pre class="ls-doc-code">&lt;details class="ls-collapse"&gt;
+  &lt;summary&gt;高级参数&lt;/summary&gt;
+  &lt;div class="ls-collapse-body"&gt;连接超时 3 秒，重试 2 次。&lt;/div&gt;
+&lt;/details&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>折叠面板把次要内容收起来，默认只露出标题。它基于原生 <code>details</code>，不需要 JS，展开态天然可访问。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用折叠：FAQ、高级设置、次要说明。</li>
+        <li>用标签页：多个视图需要频繁切换且地位平等。</li>
+        <li>不用：把主要操作藏进折叠，用户找不到。</li>
+        <li>不用：一层套一层的折叠，展开路径会变得难以预期。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-collapse</code></td><td>容器</td><td>收起</td><td>是</td><td>基于 <code>details</code></td></tr>
+            <tr><td><code>summary</code></td><td>标题</td><td>—</td><td>是</td><td>原生可聚焦、可用空格展开</td></tr>
+            <tr><td><code>open</code></td><td>默认展开</td><td>收起</td><td>否</td><td>写在 <code>details</code> 上</td></tr>
+            <tr><td><code>name</code></td><td>互斥分组</td><td>—</td><td>否</td><td>原生手风琴，同组只展开一个</td></tr>
+            <tr><td><code>ls-collapse-body</code></td><td>内容区</td><td>—</td><td>否</td><td>内边距 12px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>内容宽度随容器，长文本自动换行。</li>
+        <li>触屏下 summary 高度 ≥44px。</li>
+        <li>展开时如果内容很长，页面不自动滚动，避免打断阅读。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li><code>details/summary</code> 自带 <code>aria-expanded</code> 语义，不要用 div 自绘。</li>
+        <li>summary 文案要说清里面是什么，不要只写「更多」。</li>
+        <li>打印时建议全部展开，避免内容丢失。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>能加动画吗？</summary>
+        <div class="ls-collapse-body">原生 <code>details</code> 的高度过渡在部分浏览器不支持，本项目刻意不加动画，保证展开即时可见。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

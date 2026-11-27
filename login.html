@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>登录 - LunShine_Admin</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-auth-page">
+
+<div class="ls-login">
+  <aside class="ls-login-aside">
+    <div class="ls-login-brand">
+      <span class="ls-brand-logo">LS</span>
+      <span class="ls-brand-name">LunShine<small>ADMIN V1.0.0</small></span>
+    </div>
+    <div class="ls-login-copy">
+      <h1>轻量后台管理模板</h1>
+      <p>基于 Bootstrap 6.0.0-alpha.2，86 个组件文档页、全局调色盘、明暗主题与响应式布局，开箱即用。</p>
+      <ul class="ls-login-points">
+        <li><svg class="ls-icon"><use href="#ls-i-checkCircle"></use></svg>一个主色派生全套主题变量</li>
+        <li><svg class="ls-icon"><use href="#ls-i-checkCircle"></use></svg>侧栏与顶栏可跟随主题色染色</li>
+        <li><svg class="ls-icon"><use href="#ls-i-checkCircle"></use></svg>86 个组件文档、257 个线性图标与 38 个品牌图标</li>
+      </ul>
+    </div>
+    <p class="ls-dim">LunShine_Admin V1.0.0 · MIT License<br>厦门市集美区泠曦云网络科技有限责任公司<br>
+      <a href="pages/login-styles.html" style="color:rgba(255,255,255,.82);text-decoration:underline">切换登录界面样式</a></p>
+  </aside>
+
+  <main class="ls-login-main">
+    <form class="ls-login-form" onsubmit="return false">
+      <h2 class="ls-title">登录控制台</h2>
+      <p class="ls-dim" style="margin:4px 0 18px">使用管理员账号继续</p>
+
+      <label for="login-user">账号</label>
+      <input id="login-user" class="form-control" value="admin@lunshine.dev" autocomplete="username">
+
+      <label for="login-pass" style="margin-top:12px">密码</label>
+      <input id="login-pass" type="password" class="form-control" value="lunshine" autocomplete="current-password">
+
+      <div class="ls-row-gap" style="margin:14px 0 18px; justify-content:space-between">
+        <label class="ls-check"><input class="check" type="checkbox" checked> 记住登录状态</label>
+        <a href="pages/error-404.html">忘记密码？</a>
+      </div>
+
+      <button type="submit" class="btn-solid theme-primary" style="width:100%" onclick="location.href='index.html'">登录</button>
+      <p class="ls-dim" style="margin:12px 0 0; text-align:center">登录状态由后端会话决定，本页仅演示界面</p>
+    </form>
+  </main>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="assets/js/icons.js?v=1.0.0"></script>
+<script src="assets/js/lunshine.js?v=1.0.0"></script>
+</body>
+</html>

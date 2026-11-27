@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>文字提示 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="tooltip">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-tooltip">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">文字提示</h2>
+        <p class="ls-doc-desc">短提示用 data-ls-tip 属性，纯 CSS 渲染，鼠标悬停与键盘聚焦都会显示；长文案改用气泡卡片。</p>
+      </div>
+      <span class="ls-doc-tag">[data-ls-tip]</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">悬停 / 聚焦</span>
+        <button type="button" class="btn-outline theme-secondary" data-ls-tip="每小时采样一次，保留 7 天">采样频率</button>
+        <button type="button" class="btn-solid theme-primary" data-ls-tip="立即下发，可能造成短暂抖动">强制同步</button>
+        <span class="ls-badge warning" tabindex="0" data-ls-tip="最近 5 分钟有 3 次超时">延迟偏高</span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>[data-ls-tip]</code> 属性值就是提示文案</li>
+      <li>提示由 <code>::after</code> 渲染，不创建额外节点</li>
+      <li>悬停与 <code>:focus-visible</code> 都会触发</li>
+      <li>触屏设备自动隐藏（没有 hover）</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;button type="button" class="btn-outline theme-secondary"
+        data-ls-tip="每小时采样一次，保留 7 天"&gt;采样频率&lt;/button&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>文字提示给一个词加一句解释，不打断操作。它只承担「补充说明」，不能放必须读到的信息。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用文字提示：图标按钮的含义、缩写字段的解释。</li>
+        <li>用气泡卡片：文案超过一行，或需要放按钮。</li>
+        <li>不用：把错误信息放提示里，错误必须常驻可见。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>data-ls-tip</code></td><td>提示文案</td><td>—</td><td>是</td><td>纯 CSS 取出，不需要 JS</td></tr>
+            <tr><td><code>::after</code></td><td>气泡本体</td><td>—</td><td>是</td><td>深底白字，圆角 6px</td></tr>
+            <tr><td><code>:hover / :focus-visible</code></td><td>触发</td><td>—</td><td>是</td><td>键盘可达</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>气泡不换行，长文案会变宽；窄屏下提示被 <code>pointer:coarse</code> 规则隐藏。</li>
+        <li>触屏没有悬停，重要说明要写在界面上。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>触发元素必须可聚焦（button 或加 <code>tabindex="0"</code>）。</li>
+        <li>提示文案不要作为唯一的可访问名，按钮本身仍要有文字或 <code>aria-label</code>。</li>
+        <li>纯 CSS 提示读屏不一定朗读，关键信息要用 <code>aria-describedby</code> 再挂一次。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>手机上点了不显示？</summary>
+        <div class="ls-collapse-body">触屏没有 hover，本项目在 <code>pointer:coarse</code> 下直接隐藏气泡，避免点完「粘住」。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

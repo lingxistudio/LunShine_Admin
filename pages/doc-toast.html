@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>轻提示 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="toast">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-toast">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">轻提示</h2>
+        <p class="ls-doc-desc">轻提示用 LS.notify(message, type)，居中上方浮出，2.6 秒自动消失，用于一次性操作反馈。</p>
+      </div>
+      <span class="ls-doc-tag">LS.notify</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">触发</span>
+        <button type="button" class="btn-solid theme-success btn-sm" data-ls-toast="success">成功</button>
+        <button type="button" class="btn-solid theme-warning btn-sm" data-ls-toast="warning">警告</button>
+        <button type="button" class="btn-solid theme-danger btn-sm" data-ls-toast="danger">错误</button>
+        <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-toast="info">信息</button>
+      </div>
+      <p class="ls-text-dim" style="margin:10px 0 0">轻提示只报一句话，不打断操作，也不带操作按钮。</p>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>LS.notify(message, type)</code> 弹出轻提示</li>
+      <li><code>type</code>：<code>success</code> / <code>warning</code> / <code>danger</code> / <code>info</code></li>
+      <li>默认 2600ms 自动消失，带出场动画</li>
+      <li><code>.ls-toast-host</code> 容器，自动创建</li>
+      <li>同一时刻多条会纵向堆叠</li>
+    </ul>
+    <pre class="ls-doc-code">LS.notify('配置已保存', 'success');
+LS.notify('节点连接失败', 'danger');</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>轻提示是操作回执：用户点了按钮，告诉他结果。它不打断操作、不需要确认、自动消失。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用轻提示：保存成功、复制成功、请求失败的原因。</li>
+        <li>用通知提醒：用户可能切换页面但仍需知道的结果。</li>
+        <li>用对话框：需要用户立刻决策。</li>
+        <li>不用：把错误详情塞进轻提示，用户来不及读完就消失了。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>message</code></td><td>文案</td><td>—</td><td>是</td><td>一句话，不超过 16 字</td></tr>
+            <tr><td><code>type</code></td><td>类型</td><td>info</td><td>否</td><td>决定图标与左边条颜色</td></tr>
+            <tr><td>停留时长</td><td>自动消失</td><td>2600ms</td><td>否</td><td>当前实现固定</td></tr>
+            <tr><td><code>ls-toast-host</code></td><td>容器</td><td>自动创建</td><td>否</td><td>居中上方堆叠</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>窄屏下轻提示宽度 <code>calc(100vw - 32px)</code>，不贴边。</li>
+        <li>触屏点击不会被轻提示遮挡，容器 <code>pointer-events:none</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>容器需 <code>role="status"</code> 与 <code>aria-live="polite"</code>，目前由脚本创建时带上。</li>
+        <li>不要用轻提示承载必须处理的信息。</li>
+        <li>连续多条会互相覆盖，批量操作要汇总成一句。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>为什么提示一闪就没了？</summary>
+        <div class="ls-collapse-body">默认 2.6 秒。需要更久或需要用户确认的场景，改用通知提醒或对话框。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

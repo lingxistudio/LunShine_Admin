@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>交互 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="interaction">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-interaction">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">交互</h2>
+        <p class="ls-doc-desc">交互工具类处理指针与选择行为：pe-none / pe-auto 控制命中，user-select-* 控制选中，hover-lift 与 focus-ring 提供统一的悬停与焦点表现。</p>
+      </div>
+      <span class="ls-doc-tag">.pe-* / .hover-lift</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="d-flex gap-3 flex-wrap mb-3">
+        <button type="button" class="btn-outline theme-secondary btn-sm">可点击</button>
+        <button type="button" class="btn-outline theme-secondary btn-sm pe-none" aria-disabled="true">pe-none</button>
+        <span class="ls-util-box plain user-select-none">不可选中</span>
+        <span class="ls-util-box plain user-select-all">一键全选</span>
+      </div>
+      <div class="hover-lift ls-util-box plain mb-3" style="text-align:left">hover-lift：悬停抬起</div>
+      <button type="button" class="btn-solid theme-primary btn-sm focus-ring">focus-ring：键盘聚焦才出现焦点环</button>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.pe-none / .pe-auto</code> 关闭 / 恢复指针事件</li>
+      <li><code>.user-select-none / text / all / auto</code> 文本可选性</li>
+      <li><code>.hover-lift</code> 悬停上移 + 阴影加深</li>
+      <li><code>.focus-ring</code> 仅在 <code>:focus-visible</code> 时显示焦点环</li>
+      <li><code>.icon-link-hover</code> 悬停时图标位移</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="hover-lift"&gt;悬停抬起&lt;/div&gt;
+&lt;button class="btn-solid theme-primary focus-ring"&gt;键盘聚焦显示焦点环&lt;/button&gt;
+&lt;span class="user-select-none"&gt;拖选不会选中&lt;/span&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>交互表现统一走这套类：悬停位移只改 <code>transform</code> 与阴影，焦点环只在键盘导航时出现。触屏设备没有悬停态，所以任何信息都不能只在 hover 时出现。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用 <code>hover-lift</code>：可点击的卡片、可拖拽项。</li>
+        <li>用 <code>focus-ring</code>：自定义按钮需要与组件库一致的焦点表现。</li>
+        <li>不用 <code>pe-none</code> 代替 <code>disabled</code>：前者仍可被键盘聚焦与读屏读到。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.pe-none</code></td><td>关闭指针事件</td><td>auto</td><td>否</td><td>不等价于 disabled</td></tr>
+            <tr><td><code>.pe-auto</code></td><td>恢复指针事件</td><td>—</td><td>否</td><td>断点间切换</td></tr>
+            <tr><td><code>.user-select-none</code></td><td>禁止选中</td><td>—</td><td>否</td><td>图标按钮常用</td></tr>
+            <tr><td><code>.hover-lift</code></td><td>悬停抬起</td><td>translateY(-.25rem)</td><td>否</td><td>尊重 reduced-motion</td></tr>
+            <tr><td><code>.focus-ring</code></td><td>键盘焦点环</td><td>—</td><td>否</td><td>基于 focus-visible</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li><code>hover-lift</code> 在触屏设备上不会触发，所以它不能承担必要反馈。</li>
+        <li>移动端命中区不小于 44×44，<code>pe-none</code> 的装饰层不要盖住按钮。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>不要移除焦点环：键盘用户依赖它定位；要自定义就用 <code>focus-ring</code>。</li>
+        <li>禁用态用 <code>disabled</code> 属性，指针禁用挡不住键盘与读屏。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>pe-none 之后按钮还能 Tab 到吗？</summary>
+        <div class="ls-collapse-body">能。它只影响指针事件，键盘仍可聚焦，所以需要真正禁用时用 <code>disabled</code> 或 <code>inert</code>。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

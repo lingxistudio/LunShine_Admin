@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>列表 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="list">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-list">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">列表</h2>
+        <p class="ls-doc-desc">结构化条目用 .ls-list，每项 .ls-list-item，主副文案分别用 .ls-list-main 与 .ls-list-sub。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-list</span>
+    </header>
+    <div class="ls-doc-preview">
+      <ul class="ls-list">
+        <li class="ls-list-item">
+          <span class="ls-avatar-fluid sm">HK</span>
+          <span class="ls-list-main">香港-01<small class="ls-list-sub">10.0.0.12 · 4 核 8G · 负载 0.42</small></span>
+          <span class="ls-badge success"><span class="ls-dot"></span>运行中</span>
+        </li>
+        <li class="ls-list-item">
+          <span class="ls-avatar-fluid sm">SG</span>
+          <span class="ls-list-main">新加坡-02<small class="ls-list-sub">10.0.2.31 · 2 核 4G · 负载 1.86</small></span>
+          <span class="ls-badge warning"><span class="ls-dot"></span>维护中</span>
+        </li>
+        <li class="ls-list-item">
+          <span class="ls-avatar-fluid sm">JP</span>
+          <span class="ls-list-main">东京-03<small class="ls-list-sub">10.0.3.8 · 2 核 4G · 已离线 12 分钟</small></span>
+          <span class="ls-badge danger"><span class="ls-dot"></span>已离线</span>
+        </li>
+      </ul>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-list</code> 列表容器，自带圆角与边框</li>
+      <li><code>.ls-list-item</code> 单行，相邻行自动加分隔线</li>
+      <li><code>.ls-list-main</code> 主内容区，撑满剩余宽度</li>
+      <li><code>.ls-list-sub</code> 副文案，块级小字</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;ul class="ls-list"&gt;
+  &lt;li class="ls-list-item"&gt;
+    &lt;span class="ls-list-main"&gt;香港-01
+      &lt;small class="ls-list-sub"&gt;10.0.0.12 · 运行中&lt;/small&gt;
+    &lt;/span&gt;
+    &lt;span class="ls-badge success"&gt;运行中&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>列表用于「一屏内可扫读的同类条目」，每条结构一致。条目数量在 3～20 条之间用列表最合适，超过 20 条改用表格分页。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用列表：节点、成员、日志、消息这类结构固定但字段不多的条目。</li>
+        <li>用表格：需要横向对比多个字段、需要排序与批量操作。</li>
+        <li>不用：只有一条内容，直接写卡片。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-list</code></td><td>容器</td><td>—</td><td>是</td><td>边框 + 圆角，超出内容裁切</td></tr>
+            <tr><td><code>ls-list-item</code></td><td>行</td><td>—</td><td>是</td><td><code>flex</code> 布局，行间 1px 分隔</td></tr>
+            <tr><td><code>ls-list-main</code></td><td>主内容</td><td>flex:1</td><td>否</td><td><code>min-width:0</code> 防止长文本撑破</td></tr>
+            <tr><td><code>ls-list-sub</code></td><td>副文案</td><td>11.5px</td><td>否</td><td>弱化色，可放时间与 IP</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li><code>&lt;576px</code>：行内元素改为顶部对齐，右侧徽章不挤压主文案。</li>
+        <li>长主机名与 IP 走 <code>overflow-wrap</code>，不出现横向滚动。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>用 <code>ul/li</code> 语义，不要用一堆 <code>div</code>。</li>
+        <li>每行的主文案是可读文本，不要只靠图标表达状态。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>列表和表格怎么选？</summary>
+        <div class="ls-collapse-body">需要对比与排序选表格，只需要扫读选列表。列表的行内字段不要超过 3 个，否则还是表格清楚。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>徽章与状态 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="badge">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-badge">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">徽章与状态</h2>
+        <p class="ls-doc-desc">列表里表示运行状态用 .ls-badge 加语义后缀，前面配 .ls-dot 更醒目；轻量标记用原生 badge 系列。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-badge</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">状态</span>
+        <span class="ls-badge success"><span class="ls-dot"></span>运行中</span>
+        <span class="ls-badge warning"><span class="ls-dot"></span>维护中</span>
+        <span class="ls-badge danger"><span class="ls-dot"></span>已离线</span>
+        <span class="ls-badge muted">已归档</span>
+        <span class="ls-badge">默认</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">原生</span>
+        <span class="badge theme-primary">New</span>
+        <span class="badge badge-subtle theme-success">Success</span>
+        <span class="badge badge-outline theme-danger">Danger</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">胶囊</span>
+        <span class="ls-node-pill">hk-node-01</span>
+        <span class="ls-node-pill">sg-node-02</span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-badge</code> + <code>.success</code> <code>.warning</code> <code>.danger</code> <code>.muted</code></li>
+      <li><code>.ls-dot</code> 状态圆点，颜色取 currentColor</li>
+      <li><code>.ls-node-pill</code> 描边胶囊标签</li>
+      <li><code>badge / badge-subtle / badge-outline</code> + <code>theme-*</code></li>
+      <li>状态圆点与文字必须同时出现</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;span class="ls-badge success"&gt;&lt;span class="ls-dot"&gt;&lt;/span&gt;运行中&lt;/span&gt;
+&lt;span class="ls-badge muted"&gt;已归档&lt;/span&gt;
+&lt;span class="badge theme-primary"&gt;New&lt;/span&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>徽章表示一个对象当前的状态或一个短标记。它比标签更强调「状态」，所以带圆点、带语义底色，并且必须能和文字对应上。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用 <code>.ls-badge</code>：节点、订单、任务的状态列。</li>
+        <li>用 <code>.badge</code>：数量角标、新功能标记这类轻量提示。</li>
+        <li>用 <code>.ls-node-pill</code>：主机名、实例 ID 这类等宽标识。</li>
+        <li>不用：徽章里放长句，超过 6 个字改用标签或纯文本。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-badge</code></td><td>容器</td><td>—</td><td>是</td><td>22px 高，浅底深字</td></tr>
+            <tr><td><code>success / warning / danger</code></td><td>语义</td><td>—</td><td>否</td><td>色值固定，不随主题色</td></tr>
+            <tr><td><code>muted</code></td><td>中性</td><td>—</td><td>否</td><td>用于已归档、已取消</td></tr>
+            <tr><td><code>ls-dot</code></td><td>状态点</td><td>6px</td><td>否</td><td>取 currentColor，与文字同色</td></tr>
+            <tr><td><code>theme-*</code></td><td>原生徽章主题</td><td>—</td><td>否</td><td>跟随调色盘</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>徽章不换行，状态文字过长时截断并加 <code>title</code>。</li>
+        <li>表格里的徽章列固定宽度，避免状态变化时列宽跳动。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>状态不能只靠颜色区分，必须有文字。</li>
+        <li>圆点是装饰，加 <code>aria-hidden="true"</code>。</li>
+        <li>徽章内的数字要带单位或上下文，如「3 条告警」。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>状态色为什么不是主题色？</summary>
+        <div class="ls-collapse-body">成功绿、警告黄、危险红是固定语义色，跟主题色无关，否则「换主色后危险变蓝」会造成误判。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

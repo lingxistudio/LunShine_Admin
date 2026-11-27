@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>日期与时间选择 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="datepicker">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-datepicker">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">日期与时间选择</h2>
+        <p class="ls-doc-desc">日期用原生 input[type=date]，时间用 input[type=time]；区间靠 data-ls-daterange 加 data-ls-range 快捷键，时间面板靠 data-ls-timepicker，全部由 LS.initComponents 初始化，不引第三方日期库。</p>
+      </div>
+      <span class="ls-doc-tag">input[type=date]</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">单日</span>
+        <input type="date" class="form-control" value="2025-03-14" min="2025-01-01" max="2025-12-31" style="max-width:180px" aria-label="选择日期">
+        <span class="ls-text-dim">min / max 同时约束面板与输入</span>
+      </div>
+      <div class="ls-demo-row" style="align-items:flex-start">
+        <span class="ls-demo-label">区间</span>
+        <div class="ls-date-range" data-ls-daterange>
+          <input type="date" class="form-control" data-ls-date-start value="2025-03-01" aria-label="开始日期">
+          <span class="ls-text-dim">至</span>
+          <input type="date" class="form-control" data-ls-date-end value="2025-03-14" aria-label="结束日期">
+          <div class="ls-date-quick" role="group" aria-label="快捷区间">
+            <button type="button" data-ls-range="today" aria-pressed="false">今天</button>
+            <button type="button" data-ls-range="7d" aria-pressed="false">近 7 天</button>
+            <button type="button" data-ls-range="30d" aria-pressed="false">近 30 天</button>
+            <button type="button" data-ls-range="month" aria-pressed="false">本月</button>
+            <button type="button" data-ls-range="year" aria-pressed="false">今年</button>
+          </div>
+          <span class="ls-text-dim" data-ls-date-text aria-live="polite">2025-03-01 至 2025-03-14</span>
+        </div>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">时间选择</span>
+        <div class="ls-time-field" data-ls-timepicker data-step="30">
+          <input type="time" class="form-control" value="09:30" aria-label="选择时间">
+          <button type="button" class="ls-time-btn" data-ls-time-toggle aria-expanded="false" aria-label="打开时间面板">
+            <svg class="ls-icon ls-icon-sm"><use href="#ls-i-clock"></use></svg>
+          </button>
+        </div>
+        <span class="ls-text-dim" data-ls-time-text aria-live="polite">当前 09:30</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">日期时间</span>
+        <input type="datetime-local" class="form-control" value="2025-03-14T09:30" style="max-width:230px" aria-label="选择日期时间">
+        <span class="ls-text-dim">需要精确到分钟时用 datetime-local</span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>input[type=date]</code> 单日，浏览器原生面板</li>
+      <li><code>input[type=time]</code> 时间，值固定 <code>HH:mm</code></li>
+      <li><code>input[type=datetime-local]</code> 日期时间</li>
+      <li><code>[data-ls-daterange]</code> 区间容器，<code>min</code> / <code>max</code> 自动互绑</li>
+      <li><code>[data-ls-range="today|7d|30d|month|year"]</code> 快捷区间</li>
+      <li><code>[data-ls-timepicker]</code> + <code>data-step="30"</code> 时间面板</li>
+      <li><code>LS.initDateRange / initTimePicker</code> 手动初始化</li>
+      <li>事件：<code>ls:daterange</code>（start / end）、<code>ls:time</code>（value）</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;!-- v1.0.0：日期区间 + 快捷项 --&gt;
+&lt;div class="ls-date-range" data-ls-daterange&gt;
+  &lt;input type="date" class="form-control" data-ls-date-start aria-label="开始日期"&gt;
+  &lt;span class="ls-text-dim"&gt;至&lt;/span&gt;
+  &lt;input type="date" class="form-control" data-ls-date-end aria-label="结束日期"&gt;
+  &lt;div class="ls-date-quick" role="group" aria-label="快捷区间"&gt;
+    &lt;button type="button" data-ls-range="7d"&gt;近 7 天&lt;/button&gt;
+    &lt;button type="button" data-ls-range="month"&gt;本月&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 时间选择：原生输入 + 常用时间面板 --&gt;
+&lt;div class="ls-time-field" data-ls-timepicker data-step="15"&gt;
+  &lt;input type="time" class="form-control" aria-label="选择时间"&gt;
+  &lt;button type="button" class="ls-time-btn" data-ls-time-toggle aria-expanded="false"
+          aria-label="打开时间面板"&gt;
+    &lt;svg class="ls-icon ls-icon-sm"&gt;&lt;use href="#ls-i-clock"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelector('[data-ls-daterange]').addEventListener('ls:daterange', function (e) {
+    console.log(e.detail.start, e.detail.end);   // 2025-03-01 2025-03-14
+  });
+&lt;/script&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>后台里的日期选择九成场景只到天，时间到分钟。用原生控件的好处是自带键盘输入、移动端面板与本地化；脚本只补三件事：区间两端互绑 <code>min</code> / <code>max</code>、快捷区间、常用时间面板。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用原生 date：筛选条件、报表区间、到期时间。</li>
+        <li>用 datetime-local：需要精确到分钟的任务时间；只要时分时用 <code>type="time"</code>。</li>
+        <li>用 <code>data-ls-range</code>：报表页的「今天 / 近 7 天 / 本月 / 今年」高频区间。</li>
+        <li>不用：需要「最近 1 小时」这类跨类型区间时，单独做一组按钮即可，不要塞进日期面板。</li>
+        <li>不用：只到年月（账单周期）时，用两个 <code>&lt;select&gt;</code>，日期面板要多点两下。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性 / 函数</th><th>类型</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>type="date"</code></td><td>attribute</td><td>—</td><td>是</td><td>值格式固定 <code>YYYY-MM-DD</code></td></tr>
+            <tr><td><code>type="time"</code></td><td>attribute</td><td>—</td><td>否</td><td>值格式 <code>HH:mm</code>，可加 <code>step</code></td></tr>
+            <tr><td><code>type="datetime-local"</code></td><td>attribute</td><td>—</td><td>否</td><td>值格式 <code>YYYY-MM-DDTHH:mm</code></td></tr>
+            <tr><td><code>min / max</code></td><td>attribute</td><td>无限制</td><td>否</td><td>区间容器内由脚本自动互绑</td></tr>
+            <tr><td><code>data-ls-daterange</code></td><td>attribute</td><td>—</td><td>否</td><td>区间容器，<code>start</code> 晚于 <code>end</code> 时自动纠正</td></tr>
+            <tr><td><code>data-ls-date-start / -end</code></td><td>attribute</td><td>容器内第 1 / 2 个 date</td><td>否</td><td>显式指定两端</td></tr>
+            <tr><td><code>data-ls-range</code></td><td><code>today|7d|30d|month|year</code></td><td>—</td><td>否</td><td>快捷区间，点击后写值并加 <code>.on</code></td></tr>
+            <tr><td><code>data-ls-timepicker</code></td><td>attribute</td><td>—</td><td>否</td><td>时间选择容器</td></tr>
+            <tr><td><code>data-step</code></td><td>number</td><td><code>30</code></td><td>否</td><td>时间面板步长（分钟），非正数回退 30</td></tr>
+            <tr><td><code>data-ls-time-toggle</code></td><td>attribute</td><td>—</td><td>是</td><td>面板开关按钮，维护 <code>aria-expanded</code></td></tr>
+            <tr><td><code>ls:daterange</code></td><td>event</td><td>—</td><td>否</td><td><code>detail = { start, end }</code>，冒泡</td></tr>
+            <tr><td><code>ls:time</code></td><td>event</td><td>—</td><td>否</td><td><code>detail = { value }</code>，冒泡</td></tr>
+            <tr><td><code>LS.initDateRange(el)</code></td><td>function</td><td>—</td><td>否</td><td>手动初始化区间</td></tr>
+            <tr><td><code>LS.initTimePicker(el)</code></td><td>function</td><td>—</td><td>否</td><td>手动初始化时间面板</td></tr>
+            <tr><td><code>LS.initComponents(scope)</code></td><td>function</td><td><code>document</code></td><td>否</td><td>动态插入节点后整体重新初始化</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">空态与边界</h3>
+      <ul>
+        <li>未选日期时 <code>value</code> 为空字符串，不要拿 <code>null</code> 判断，也不要在 UI 里显示 <code>Invalid Date</code>。</li>
+        <li>开始日期晚于结束日期时，脚本把结束日期提到开始日期，同时把 <code>min</code> 写到结束框。</li>
+        <li>清空开始日期会移除结束框的 <code>min</code>，避免用户再也选不回早日期。</li>
+        <li>时间面板「使用当前时间」按本地时区取值，跨时区展示要在后端统一。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>触屏下原生日期 / 时间面板由系统接管，命中区天然合规；时间面板条目 40px、快捷项 34px。</li>
+        <li>窄屏区间输入整行排列，时间面板撑满容器宽度，不横向溢出。</li>
+        <li>输入框宽度用 <code>max-width</code>，不写死 px。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>每个输入框都要有 label 或 <code>aria-label</code>，占位符不算标签。</li>
+        <li>区间两端要能区分「开始 / 结束」，不要只靠顺序。</li>
+        <li>时间面板：<code>aria-expanded</code> 跟随开关状态，<code>Esc</code> 关闭并把焦点还给按钮，点击面板外自动关闭。</li>
+        <li>数值变化同步到 <code>aria-live="polite"</code> 的文本节点，读屏能听到新的区间。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>值怎么传给后端？</summary>
+        <div class="ls-collapse-body">原生控件的 <code>value</code> 就是 <code>YYYY-MM-DD</code> / <code>HH:mm</code> 字符串，直接取用，不要自己再格式化；跨时区换算在后端做。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>不同浏览器样式不一样？</summary>
+        <div class="ls-collapse-body">原生控件的图标与面板由浏览器画，样式无法完全统一；只要高度与边框统一，视觉上可以接受。</div>
+      </details>
+      <details class="ls-collapse">
+        <summary>为什么不做成自定义日历面板？</summary>
+        <div class="ls-collapse-body">自定义日历要自己处理本地化、键盘、触屏与无障碍，代码量翻十倍且容易在移动端退步。本项目坚持零依赖，所以用原生控件加脚本补交互。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

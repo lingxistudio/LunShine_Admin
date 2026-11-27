@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>控制台 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page">
+
+<div class="ls-page">
+  <div class="ls-page-head">
+    <div>
+      <h3 class="ls-page-title">控制台</h3>
+      <p class="ls-page-desc">数据更新于 09:24，共 128 台节点，运行中 121 台。</p>
+    </div>
+    <div class="ls-page-actions">
+      <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-loading-demo="[data-dash-table]" data-ls-loading-ms="1400" data-ls-loading-text="同步节点列表">
+        <svg class="ls-icon ls-icon-sm"><use href="#ls-i-refresh"></use></svg>
+        刷新
+      </button>
+      <button type="button" class="btn-solid theme-primary btn-sm">
+        <svg class="ls-icon ls-icon-sm"><use href="#ls-i-plus"></use></svg>
+        新建节点
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 sm:col-6 lg:col-3">
+      <div class="ls-stat">
+        <div>
+          <div class="ls-stat-label">在线节点</div>
+          <div class="ls-stat-value">128</div>
+          <div class="ls-stat-trend ls-trend-up"><svg class="ls-icon ls-icon-sm"><use href="#ls-i-arrowUp"></use></svg>6.2% 较昨日</div>
+        </div>
+        <span class="ls-stat-icon"><svg class="ls-icon"><use href="#ls-i-server"></use></svg></span>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3">
+      <div class="ls-stat">
+        <div>
+          <div class="ls-stat-label">今日告警</div>
+          <div class="ls-stat-value">43</div>
+          <div class="ls-stat-trend ls-trend-down"><svg class="ls-icon ls-icon-sm"><use href="#ls-i-arrowDown"></use></svg>2.1% 较昨日</div>
+        </div>
+        <span class="ls-stat-icon"><svg class="ls-icon"><use href="#ls-i-bell"></use></svg></span>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3">
+      <div class="ls-stat">
+        <div>
+          <div class="ls-stat-label">带宽峰值</div>
+          <div class="ls-stat-value">62<small>%</small></div>
+          <div class="ls-stat-trend ls-trend-up"><svg class="ls-icon ls-icon-sm"><use href="#ls-i-arrowUp"></use></svg>4.4% 较昨日</div>
+        </div>
+        <span class="ls-stat-icon"><svg class="ls-icon"><use href="#ls-i-activity"></use></svg></span>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3">
+      <div class="ls-stat">
+        <div>
+          <div class="ls-stat-label">待处理工单</div>
+          <div class="ls-stat-value">3</div>
+          <div class="ls-stat-trend ls-text-dim">其中 1 条为高优先级</div>
+        </div>
+        <span class="ls-stat-icon"><svg class="ls-icon"><use href="#ls-i-inbox"></use></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3" style="margin-top:2px">
+    <div class="col-12 lg:col-8">
+      <div class="ls-card">
+        <div class="ls-card-head">
+          <h4 class="ls-card-title"><svg class="ls-icon"><use href="#ls-i-chart"></use></svg> 流量趋势</h4>
+          <div class="ls-legend">
+            <span><i class="ls-dot" style="background:#5b8def"></i>出站</span>
+            <span><i class="ls-dot" style="background:#10b981"></i>入站</span>
+          </div>
+        </div>
+        <div class="ls-card-body">
+          <div class="ls-chart-kpi" style="margin-bottom:10px">
+            <div><strong>1.42 TB</strong><span>出站流量</span></div>
+            <div><strong>3.86 TB</strong><span>入站流量</span></div>
+            <div><strong>860 Mbps</strong><span>峰值带宽</span></div>
+          </div>
+          <svg class="ls-chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img" aria-label="近 24 小时流量趋势">
+            <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+              <line x1="0" y1="40" x2="720" y2="40"/><line x1="0" y1="90" x2="720" y2="90"/>
+              <line x1="0" y1="140" x2="720" y2="140"/><line x1="0" y1="190" x2="720" y2="190"/>
+            </g>
+            <polyline fill="none" stroke="#5b8def" stroke-width="2.5" stroke-linejoin="round"
+              points="0,170 60,150 120,158 180,120 240,132 300,96 360,104 420,72 480,86 540,58 600,66 660,44 720,52"/>
+            <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round"
+              points="0,192 60,184 120,188 180,168 240,176 300,150 360,162 420,138 480,148 540,124 600,136 660,118 720,126"/>
+          </svg>
+          <div class="ls-row-gap ls-dim" style="justify-content:space-between; margin-top:6px; font-size:11.5px">
+            <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 lg:col-4">
+      <div class="ls-card">
+        <div class="ls-card-head">
+          <h4 class="ls-card-title"><svg class="ls-icon"><use href="#ls-i-globe"></use></svg> 节点状态</h4>
+          <span class="ls-badge success"><span class="ls-dot"></span>健康</span>
+        </div>
+        <div class="ls-card-body">
+          <ul class="ls-state-list">
+            <li><span class="ls-mono">hk-node-01</span><div class="ls-progress"><div class="ls-progress-bar" style="width:72%"></div></div><span class="ls-num">72%</span></li>
+            <li><span class="ls-mono">ty-node-03</span><div class="ls-progress"><div class="ls-progress-bar" style="width:54%"></div></div><span class="ls-num">54%</span></li>
+            <li><span class="ls-mono">sg-node-02</span><div class="ls-progress"><div class="ls-progress-bar" style="width:38%"></div></div><span class="ls-num">38%</span></li>
+            <li><span class="ls-mono">fra-node-01</span><div class="ls-progress"><div class="ls-progress-bar" style="width:91%"></div></div><span class="ls-num">91%</span></li>
+            <li><span class="ls-mono">la-node-04</span><div class="ls-progress"><div class="ls-progress-bar" style="width:26%"></div></div><span class="ls-num">26%</span></li>
+          </ul>
+          <div class="ls-row-gap" style="margin-top:12px">
+            <span class="ls-badge muted"><span class="ls-dot"></span>平均延迟 18ms</span>
+            <span class="ls-badge warning"><span class="ls-dot"></span>丢包 0.02%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 lg:col-8">
+      <div class="ls-card">
+        <div class="ls-card-head">
+          <h4 class="ls-card-title"><svg class="ls-icon"><use href="#ls-i-history"></use></svg> 最近任务</h4>
+          <button type="button" class="btn-text theme-primary btn-sm" data-ls-open-tab data-url="pages/doc-table.html" data-title="数据表格">查看全部</button>
+        </div>
+        <div class="ls-table-wrap" data-dash-table>
+          <table class="ls-table">
+            <thead><tr><th>任务</th><th>发起人</th><th>耗时</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>华东-1 集群扩容</td><td>王工</td><td class="ls-num">46s</td><td><span class="ls-badge success"><span class="ls-dot"></span>已完成</span></td></tr>
+              <tr><td>WAF 规则 v42 下发</td><td>李工</td><td class="ls-num">12s</td><td><span class="ls-badge success"><span class="ls-dot"></span>已完成</span></td></tr>
+              <tr><td>新加坡-2 备份</td><td>系统</td><td class="ls-num">3m 12s</td><td><span class="ls-badge warning"><span class="ls-dot"></span>进行中</span></td></tr>
+              <tr><td>东京-03 证书续期</td><td>系统</td><td class="ls-num">—</td><td><span class="ls-badge danger"><span class="ls-dot"></span>失败</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 lg:col-4">
+      <div class="ls-card">
+        <div class="ls-card-head">
+          <h4 class="ls-card-title"><svg class="ls-icon"><use href="#ls-i-bell"></use></svg> 系统动态</h4>
+        </div>
+        <div class="ls-card-body">
+          <ul class="ls-timeline">
+            <li class="ls-timeline-item">
+              <span class="ls-timeline-time ls-num">09:24</span>
+              <div><strong>扩容完成</strong><p class="ls-dim" style="margin:2px 0 0">新增 4 台节点</p></div>
+            </li>
+            <li class="ls-timeline-item">
+              <span class="ls-timeline-time ls-num">08:51</span>
+              <div><strong>配置下发</strong><p class="ls-dim" style="margin:2px 0 0">WAF 规则 v42</p></div>
+            </li>
+            <li class="ls-timeline-item">
+              <span class="ls-timeline-time ls-num">08:12</span>
+              <div><strong>告警恢复</strong><p class="ls-dim" style="margin:2px 0 0">hk-node-01 连接数回落</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

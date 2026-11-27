@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>标签 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="tag">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-tag">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">标签</h2>
+        <p class="ls-doc-desc">轻量标记用 .ls-tag，语义后缀 .success / .warning / .danger / .muted，可关闭的加 .ls-tag-close。</p>
+      </div>
+      <span class="ls-doc-tag">.ls-tag</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">语义</span>
+        <span class="ls-tag">默认</span>
+        <span class="ls-tag success">成功</span>
+        <span class="ls-tag warning">警告</span>
+        <span class="ls-tag danger">失败</span>
+        <span class="ls-tag muted">已归档</span>
+        <span class="ls-tag outline">描边</span>
+      </div>
+      <div class="ls-demo-row">
+        <span class="ls-demo-label">可关闭</span>
+        <span class="ls-tag">华东-1<button type="button" class="ls-tag-close" data-ls-demo aria-label="移除"><svg class="ls-icon"><use href="#ls-i-close"></use></svg></button></span>
+        <span class="ls-tag success">生产环境<button type="button" class="ls-tag-close" data-ls-demo aria-label="移除"><svg class="ls-icon"><use href="#ls-i-close"></use></svg></button></span>
+      </div>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.ls-tag</code> 基础标签，24px 高、6px 圆角</li>
+      <li><code>.success</code> <code>.warning</code> <code>.danger</code> <code>.muted</code> <code>.outline</code></li>
+      <li><code>.ls-tag-close</code> 关闭按钮，需要 <code>aria-label</code></li>
+      <li>内容允许放 <code>&lt;svg class="ls-icon"&gt;</code> 做前置图标</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;span class="ls-tag success"&gt;成功&lt;/span&gt;
+&lt;span class="ls-tag"&gt;华东-1
+  &lt;button type="button" class="ls-tag-close" aria-label="移除"&gt;×&lt;/button&gt;
+&lt;/span&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>标签表示一个短标记：环境、区域、分类或一次操作结果。它比徽章更轻，不带圆点，高度固定 24px，横向可以排很多个。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用 <code>.ls-tag</code>：列表里的分类、筛选条件、多选项回显。</li>
+        <li>用 <code>.success/.danger</code>：一次操作的结果标记。</li>
+        <li>不用：运行状态用 <code>.ls-badge</code>，它带状态圆点、语义更明确。</li>
+        <li>不用：把整段文字塞进标签，超过 8 个字就换成普通文本。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ls-tag</code></td><td>容器</td><td>—</td><td>是</td><td>默认主题浅底</td></tr>
+            <tr><td><code>success</code> 等</td><td>语义</td><td>—</td><td>否</td><td>浅底 + 深字，暗色下自动降饱和</td></tr>
+            <tr><td><code>outline</code></td><td>描边</td><td>—</td><td>否</td><td>透明底，边框取 currentColor</td></tr>
+            <tr><td><code>ls-tag-close</code></td><td>关闭按钮</td><td>—</td><td>否</td><td>触屏命中区抬到 20px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>标签不换行内部文字，多个标签排不下时整颗换行。</li>
+        <li>触屏下关闭按钮放大，避免点不中。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>关闭按钮必须写 <code>aria-label</code>，图标本身 <code>aria-hidden</code>。</li>
+        <li>语义不要只用颜色表达，标签内写明状态文字。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>关掉标签后数据没变？</summary>
+        <div class="ls-collapse-body">示例里只做 DOM 移除。真实场景要在关闭回调里同步删除数据，再让列表重渲染。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>

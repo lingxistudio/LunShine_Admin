@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="厦门市集美区泠曦云网络科技有限责任公司">
+<title>定位与层叠 - 组件文档 - LunShine_Admin</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css?v=1.0.0">
+<link rel="stylesheet" href="../assets/css/lunshine.css?v=1.0.0">
+</head>
+<body class="ls-doc-page" data-doc="position">
+
+<div class="ls-page">
+  <div class="ls-doc-topbar">
+    <p class="ls-doc-kicker"><a href="components.html">组件文档</a><span>/</span><span data-ls-doc-group></span></p>
+    <button type="button" class="btn-outline theme-secondary btn-sm" data-ls-theme-toggle>
+      <svg class="ls-icon ls-icon-sm"><use href="#ls-i-moon"></use></svg>
+      切换主题
+    </button>
+  </div>
+
+  <article class="ls-doc-item" id="doc-position">
+    <header class="ls-doc-head">
+      <div>
+        <h2 class="ls-doc-title">定位与层叠</h2>
+        <p class="ls-doc-desc">定位工具类切换 static / relative / absolute / fixed / sticky，配合 top-*、start-* 与 z-* 控制位置和层叠顺序。</p>
+      </div>
+      <span class="ls-doc-tag">.position-* / .z-*</span>
+    </header>
+    <div class="ls-doc-preview">
+      <div class="position-relative ls-util-box plain" style="height:120px">
+        相对定位容器
+        <span class="position-absolute top-0 start-0 ls-util-box" style="padding:2px 8px">top-0 start-0</span>
+        <span class="position-absolute bottom-0 end-0 ls-util-box z-1" style="padding:2px 8px">z-1</span>
+      </div>
+      <p class="ls-util-note">top / start 支持 0、50、100 三档百分比。</p>
+    </div>
+    <ul class="ls-doc-api">
+      <li><code>.position-static / relative / absolute / fixed / sticky</code> 定位方式</li>
+      <li><code>.top-0/50/100</code>、<code>.start-0/50/100</code> 偏移</li>
+      <li><code>.z-0…3</code> 局部层叠，<code>.z-sticky / z-fixed / z-drawer / z-dialog</code> 组件层</li>
+      <li>绝对定位需要最近的定位祖先</li>
+    </ul>
+    <pre class="ls-doc-code">&lt;div class="position-relative"&gt;
+  &lt;span class="position-absolute top-0 start-0"&gt;角标&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="position-sticky top-0 z-sticky"&gt;吸顶&lt;/div&gt;</pre>
+    <div class="ls-doc-body">
+      <h3 class="ls-doc-sub">功能说明</h3>
+      <p>定位是布局的最后手段：能靠 flex / grid 排出来的，就不要用 absolute。组件层叠顺序在 v6 里已经用 <code>z-sticky / z-fixed / z-drawer / z-dialog / z-toast</code> 定好，业务侧只使用 <code>z-0…3</code>。</p>
+
+      <h3 class="ls-doc-sub">何时使用 / 何时不用</h3>
+      <ul>
+        <li>用绝对定位：角标、关闭按钮、装饰层。</li>
+        <li>用 <code>position-sticky</code>：表头吸顶、文档侧栏吸顶。</li>
+        <li>不用定位：能进正常流的内容不要 <code>absolute</code>，否则父容器高度会塌陷。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">API</h3>
+      <div class="ls-doc-table-wrap">
+        <table class="ls-doc-table">
+          <thead>
+            <tr><th>类名 / 属性</th><th>作用</th><th>默认值</th><th>必填</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.position-relative</code></td><td>建立定位上下文</td><td>—</td><td>否</td><td>绝对定位的参照</td></tr>
+            <tr><td><code>.position-absolute</code></td><td>脱离正常流</td><td>—</td><td>否</td><td>需配合 top/start</td></tr>
+            <tr><td><code>.position-sticky</code></td><td>滚动时吸附</td><td>—</td><td>否</td><td>需要 top-0 等偏移</td></tr>
+            <tr><td><code>.z-1</code></td><td>局部层叠提升</td><td>—</td><td>否</td><td>业务侧只用 0–3</td></tr>
+            <tr><td><code>.z-dialog</code></td><td>对话框层</td><td>1055</td><td>否</td><td>由 v6 统一管理</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ls-doc-sub">响应式行为</h3>
+      <ul>
+        <li>定位与层叠类支持断点前缀，<code>position-static md:position-absolute</code> 常用于移动端还原为正常流。</li>
+        <li>移动端吸顶元素要避开软键盘与安全区，配合 <code>env(safe-area-inset-*)</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">可访问性</h3>
+      <ul>
+        <li>绝对定位的元素在 DOM 里位置决定读屏顺序，视觉上挪到前面时，语义顺序要保持一致。</li>
+        <li>吸顶元素会遮住被聚焦的内容，滚动容器需要设置 <code>scroll-padding-top</code>。</li>
+      </ul>
+
+      <h3 class="ls-doc-sub">常见问题</h3>
+      <details class="ls-collapse">
+        <summary>z-index 写了 9999 还是被盖住？</summary>
+        <div class="ls-collapse-body">父级形成了新的层叠上下文（<code>transform</code>、<code>filter</code>、<code>opacity</code> 都能形成），子元素的 z-index 出不去。</div>
+      </details>
+    </div>
+  </article>
+
+  <nav class="ls-doc-pager" data-ls-doc-pager aria-label="组件翻页"></nav>
+
+  <button type="button" class="ls-backtop" data-ls-backtop aria-label="回到顶部">
+    <svg class="ls-icon"><use href="#ls-i-backTop"></use></svg>
+  </button>
+</div>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js?v=1.0.0"></script>
+<script src="../assets/js/icons.js?v=1.0.0"></script>
+<script src="../assets/js/lunshine.js?v=1.0.0"></script>
+<script src="../assets/js/docs.js?v=1.0.0"></script>
+</body>
+</html>
